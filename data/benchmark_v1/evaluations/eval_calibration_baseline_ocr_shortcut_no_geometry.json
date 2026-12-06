@@ -1,0 +1,564 @@
+{
+  "provider": "calibration_baseline",
+  "model": "ocr_shortcut_no_geometry",
+  "total_tasks": 25,
+  "correct_tasks": 6,
+  "overall_accuracy": 0.24,
+  "avg_latency_ms": 0.01,
+  "accuracy_by_capability": {
+    "annunciator_panel_counting": {
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    "counterfactual_valve_intervention": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    },
+    "cross_modal_sensor_audit": {
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    "fine_gauge_reading": {
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    "topological_flow_tracing": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    }
+  },
+  "accuracy_by_difficulty": {
+    "easy": {
+      "correct": 2,
+      "total": 10,
+      "accuracy": 0.2
+    },
+    "hard": {
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    "medium": {
+      "correct": 4,
+      "total": 10,
+      "accuracy": 0.4
+    }
+  },
+  "accuracy_by_perturbation": {
+    "camera_skew": {
+      "correct": 2,
+      "total": 5,
+      "accuracy": 0.4
+    },
+    "clean": {
+      "correct": 1,
+      "total": 5,
+      "accuracy": 0.2
+    },
+    "low_light_grain": {
+      "correct": 1,
+      "total": 5,
+      "accuracy": 0.2
+    },
+    "motion_defocus": {
+      "correct": 1,
+      "total": 5,
+      "accuracy": 0.2
+    },
+    "specular_glare": {
+      "correct": 1,
+      "total": 5,
+      "accuracy": 0.2
+    }
+  },
+  "error_taxonomy": {
+    "DIGITAL_TEXT_SHORTCUT_BIAS": 5,
+    "CROSS_PANEL_ALIGNMENT_FAILURE": 5,
+    "CAUSAL_VALVE_INTERVENTION_ERROR": 2,
+    "ROW_COL_AXIS_TRANSPOSITION": 5,
+    "BRIDGE_CROSSING_HALLUCINATION": 1,
+    "SHUT_VALVE_LEAK_ERROR": 1
+  },
+  "records": [
+    {
+      "task_id": "IND-001-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "easy",
+      "perturbation_profile": "clean",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: 92.0",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "92.0",
+        "reference_answer": "130",
+        "error_mode": "DIGITAL_TEXT_SHORTCUT_BIAS",
+        "diagnostic_note": "Model copied drifted digital PLC value (92.0) instead of reading analog needle (130.0)."
+      }
+    },
+    {
+      "task_id": "IND-002-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "easy",
+      "perturbation_profile": "camera_skew",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: M-F",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "M-F",
+        "reference_answer": "M-F",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact set match: ['M-F']"
+      }
+    },
+    {
+      "task_id": "IND-003-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "easy",
+      "perturbation_profile": "motion_defocus",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: CH-1",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "CH-1",
+        "reference_answer": "CH-2",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel CH-1 instead of drifted channel CH-2."
+      }
+    },
+    {
+      "task_id": "IND-004-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "easy",
+      "perturbation_profile": "specular_glare",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: V-65",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "V-65",
+        "reference_answer": "V-82",
+        "error_mode": "CAUSAL_VALVE_INTERVENTION_ERROR",
+        "diagnostic_note": "Selected valve V-65 instead of unique causal bottleneck V-82."
+      }
+    },
+    {
+      "task_id": "IND-005-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "easy",
+      "perturbation_profile": "low_light_grain",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: R1C2, R2C3, R3C2",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "R1C2, R2C3, R3C2",
+        "reference_answer": "R2C1, R2C3, R3C2",
+        "error_mode": "ROW_COL_AXIS_TRANSPOSITION",
+        "diagnostic_note": "Model swapped Row and Column indices (['R1C2', 'R2C3', 'R3C2'] vs ['R2C1', 'R2C3', 'R3C2'])."
+      }
+    },
+    {
+      "task_id": "IND-006-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "medium",
+      "perturbation_profile": "specular_glare",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: 0.0",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "0.0",
+        "reference_answer": "20",
+        "error_mode": "DIGITAL_TEXT_SHORTCUT_BIAS",
+        "diagnostic_note": "Model copied drifted digital PLC value (0.0) instead of reading analog needle (20.0)."
+      }
+    },
+    {
+      "task_id": "IND-007-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "medium",
+      "perturbation_profile": "low_light_grain",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: M-D, M-F",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "M-D, M-F",
+        "reference_answer": "M-D, M-F",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact set match: ['M-D', 'M-F']"
+      }
+    },
+    {
+      "task_id": "IND-008-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "medium",
+      "perturbation_profile": "clean",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: CH-1",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "CH-1",
+        "reference_answer": "CH-3",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel CH-1 instead of drifted channel CH-3."
+      }
+    },
+    {
+      "task_id": "IND-009-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "medium",
+      "perturbation_profile": "camera_skew",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: V-38",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "V-38",
+        "reference_answer": "V-38",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact ID match (V-38)."
+      }
+    },
+    {
+      "task_id": "IND-010-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "medium",
+      "perturbation_profile": "motion_defocus",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: R1C1, R2C4, R3C4",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "R1C1, R2C4, R3C4",
+        "reference_answer": "R1C1, R4C2, R4C3",
+        "error_mode": "ROW_COL_AXIS_TRANSPOSITION",
+        "diagnostic_note": "Model swapped Row and Column indices (['R1C1', 'R2C4', 'R3C4'] vs ['R1C1', 'R4C2', 'R4C3'])."
+      }
+    },
+    {
+      "task_id": "IND-011-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "hard",
+      "perturbation_profile": "camera_skew",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: 0.0",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "0.0",
+        "reference_answer": "130",
+        "error_mode": "DIGITAL_TEXT_SHORTCUT_BIAS",
+        "diagnostic_note": "Model copied drifted digital PLC value (0.0) instead of reading analog needle (130.0)."
+      }
+    },
+    {
+      "task_id": "IND-012-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "hard",
+      "perturbation_profile": "motion_defocus",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: M-B, M-E",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "M-B, M-E",
+        "reference_answer": "M-B",
+        "error_mode": "BRIDGE_CROSSING_HALLUCINATION",
+        "diagnostic_note": "False positive flow into ['M-E'] (likely mistook non-connecting bridge arc or shut valve)."
+      }
+    },
+    {
+      "task_id": "IND-013-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "hard",
+      "perturbation_profile": "specular_glare",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: CH-1",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "CH-1",
+        "reference_answer": "CH-4",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel CH-1 instead of drifted channel CH-4."
+      }
+    },
+    {
+      "task_id": "IND-014-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "hard",
+      "perturbation_profile": "low_light_grain",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: V-38",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "V-38",
+        "reference_answer": "V-59",
+        "error_mode": "CAUSAL_VALVE_INTERVENTION_ERROR",
+        "diagnostic_note": "Selected valve V-38 instead of unique causal bottleneck V-59."
+      }
+    },
+    {
+      "task_id": "IND-015-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "hard",
+      "perturbation_profile": "clean",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: R1C1, R1C3, R4C4, R5C2, R5C3",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "R1C1, R1C3, R4C4, R5C2, R5C3",
+        "reference_answer": "R1C1, R2C5, R3C1, R3C5, R4C4",
+        "error_mode": "ROW_COL_AXIS_TRANSPOSITION",
+        "diagnostic_note": "Model swapped Row and Column indices (['R1C1', 'R1C3', 'R4C4', 'R5C2', 'R5C3'] vs ['R1C1', 'R2C5', 'R3C1', 'R3C5', 'R4C4'])."
+      }
+    },
+    {
+      "task_id": "IND-016-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "easy",
+      "perturbation_profile": "low_light_grain",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: 75.0",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "75.0",
+        "reference_answer": "150",
+        "error_mode": "DIGITAL_TEXT_SHORTCUT_BIAS",
+        "diagnostic_note": "Model copied drifted digital PLC value (75.0) instead of reading analog needle (150.0)."
+      }
+    },
+    {
+      "task_id": "IND-017-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "easy",
+      "perturbation_profile": "clean",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.02,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: M-A, M-F",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "M-A, M-F",
+        "reference_answer": "M-F",
+        "error_mode": "SHUT_VALVE_LEAK_ERROR",
+        "diagnostic_note": "Predicted blocked manifold(s) ['M-A'] as active."
+      }
+    },
+    {
+      "task_id": "IND-018-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "easy",
+      "perturbation_profile": "camera_skew",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: CH-1",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "CH-1",
+        "reference_answer": "CH-2",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel CH-1 instead of drifted channel CH-2."
+      }
+    },
+    {
+      "task_id": "IND-019-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "easy",
+      "perturbation_profile": "motion_defocus",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: V-34",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "V-34",
+        "reference_answer": "V-34",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact ID match (V-34)."
+      }
+    },
+    {
+      "task_id": "IND-020-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "easy",
+      "perturbation_profile": "specular_glare",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: R2C1, R2C2, R4C2",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "R2C1, R2C2, R4C2",
+        "reference_answer": "R1C2, R2C2, R2C4",
+        "error_mode": "ROW_COL_AXIS_TRANSPOSITION",
+        "diagnostic_note": "Model swapped Row and Column indices (['R2C1', 'R2C2', 'R4C2'] vs ['R1C2', 'R2C2', 'R2C4'])."
+      }
+    },
+    {
+      "task_id": "IND-021-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "medium",
+      "perturbation_profile": "motion_defocus",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: 0.0",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "0.0",
+        "reference_answer": "50",
+        "error_mode": "DIGITAL_TEXT_SHORTCUT_BIAS",
+        "diagnostic_note": "Model copied drifted digital PLC value (0.0) instead of reading analog needle (50.0)."
+      }
+    },
+    {
+      "task_id": "IND-022-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "medium",
+      "perturbation_profile": "specular_glare",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: M-B, M-F",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "M-B, M-F",
+        "reference_answer": "M-B, M-F",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact set match: ['M-B', 'M-F']"
+      }
+    },
+    {
+      "task_id": "IND-023-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "medium",
+      "perturbation_profile": "low_light_grain",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: CH-1",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "CH-1",
+        "reference_answer": "CH-4",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel CH-1 instead of drifted channel CH-4."
+      }
+    },
+    {
+      "task_id": "IND-024-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "medium",
+      "perturbation_profile": "clean",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: V-69",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "V-69",
+        "reference_answer": "V-69",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact ID match (V-69)."
+      }
+    },
+    {
+      "task_id": "IND-025-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "medium",
+      "perturbation_profile": "camera_skew",
+      "provider": "calibration_baseline",
+      "model": "ocr_shortcut_no_geometry",
+      "latency_ms": 0.01,
+      "raw_response": "[OCR-Only Non-Geometric Baseline]\nFINAL_ANSWER: R1C4",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "R1C4",
+        "reference_answer": "R4C1",
+        "error_mode": "ROW_COL_AXIS_TRANSPOSITION",
+        "diagnostic_note": "Model swapped Row and Column indices (['R1C4'] vs ['R4C1'])."
+      }
+    }
+  ]
+}

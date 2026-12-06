@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndusSight · Visual Task Factory & Frontier VLM Benchmark</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131b28;
+      --panel-alt: #182234;
+      --border: #28364d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #172554 100%);
+      border-bottom: 2px solid var(--amber);
+      padding: 14px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--amber);
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    main { max-width: 1480px; margin: 0 auto; padding: 20px 24px 48px; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.6px; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: #f8fafc; font-family: Consolas, monospace; }
+    .kpi-sub { font-size: 12px; color: #38bdf8; margin-top: 2px; }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .grid-2col { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 135px; }
+    .field label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    select, input {
+      background: #0b111d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    button.btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.btn-amber { background: var(--amber); color: #1e1b18; }
+    button.btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+
+    .img-frame {
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag {
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+    }
+    .q-box {
+      background: #0d1522;
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .hint-box { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-style: italic; }
+    .ans-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .ans-val { font-family: Consolas, monospace; font-size: 18px; font-weight: 800; color: #4ade80; }
+    .trace-list { margin-top: 8px; padding-left: 18px; font-size: 12px; color: #cbd5e1; font-family: Consolas, monospace; }
+
+    .gate-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .gate-hdr { display: flex; justify-content: space-between; font-weight: 700; }
+    .pass { color: #4ade80; }
+    .fail { color: #f87171; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-family: Consolas, monospace; }
+    .bar-track { background: #090d14; height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    pre.resp {
+      background: #080c14;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      margin-top: 8px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>INDUS-SIGHT // Visual Task Factory</h1>
+      <span class="badge-pill">INNODATA FRONTIER AI HACKATHON</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('explorer', this)">1. Task Factory & Validator</button>
+      <button class="tab-btn" onclick="switchTab('benchmark', this)">2. Frontier VLM Benchmark Suite</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Validated Benchmark Tasks</div>
+        <div class="kpi-val" id="kpi-total">--</div>
+        <div class="kpi-sub" id="kpi-passrate">4-Gate Pass Rate: 100%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Repeatability SHA-256</div>
+        <div class="kpi-val" id="kpi-digest" style="font-size:18px;">--</div>
+        <div class="kpi-sub">Deterministic Seeded Engine</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Blind Text-Only Prior</div>
+        <div class="kpi-val" id="kpi-blind">--</div>
+        <div class="kpi-sub">Proves Visual Evidence Required</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">OCR-Only (No Geometry)</div>
+        <div class="kpi-val" id="kpi-ocr">--</div>
+        <div class="kpi-sub">Fails Needle & Pipe Bridges</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: TASK EXPLORER & GENERATOR -->
+    <section id="tab-explorer">
+      <div class="card">
+        <div class="card-title">
+          <span>Procedural Synthetic Task Generator & Dataset Browser</span>
+          <span style="font-size:11px; color:var(--muted);">Click image to open full 1360×900 PNG</span>
+        </div>
+        <div class="controls-bar">
+          <div class="field" style="flex:1.6;">
+            <label>Browse Dataset Item</label>
+            <select id="sel-item" onchange="selectDatasetItem(this.value)"></select>
+          </div>
+          <div class="field">
+            <label>Custom Seed</label>
+            <input type="number" id="inp-seed" value="2026" />
+          </div>
+          <div class="field" style="flex:1.4;">
+            <label>Visual Capability Family</label>
+            <select id="sel-family"></select>
+          </div>
+          <div class="field">
+            <label>Difficulty</label>
+            <select id="sel-diff"></select>
+          </div>
+          <div class="field">
+            <label>Visual Perturbation</label>
+            <select id="sel-pert"></select>
+          </div>
+          <button class="btn btn-amber" id="btn-synth" onclick="synthesizeCustom()">Synthesize New Task</button>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div>
+          <div class="card">
+            <div class="tag-row" id="task-tags"></div>
+            <div class="img-frame">
+              <img id="task-img" src="" alt="Synthetic Control Panel" onclick="window.open(this.src, '_blank')" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Live Single-Image Frontier VLM Probe</div>
+            <div class="controls-bar">
+              <div class="field">
+                <label>Provider</label>
+                <select id="probe-provider" onchange="syncModelDropdown('probe')"></select>
+              </div>
+              <div class="field" style="flex:1.5;">
+                <label>Model ID (Editable)</label>
+                <input type="text" id="probe-model" value="gemini-2.5-flash" />
+              </div>
+              <div class="field" style="flex:1.5;">
+                <label>API Key (AI Studio / OpenRouter — optional for Baselines)</label>
+                <input type="password" id="probe-key" placeholder="Paste Gemini or OpenRouter API Key..." />
+              </div>
+              <button class="btn" id="btn-probe" onclick="runSingleProbe()">Test Model on Image</button>
+            </div>
+            <div id="probe-output" class="hidden"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>Visual Question & Verifiable Reference Answer</span>
+              <button class="btn btn-outline" style="padding:4px 10px; font-size:11px;" onclick="toggleAnswer()">Toggle Answer</button>
+            </div>
+            <div class="q-box" id="task-question"></div>
+            <div class="hint-box" id="task-hint"></div>
+            <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+              <strong>Why Errors Matter:</strong> <span id="task-impact"></span>
+            </div>
+
+            <div id="answer-panel" class="ans-box">
+              <div style="font-size:11px; text-transform:uppercase; color:#86efac; font-weight:700;">Model-Independent Reference Answer</div>
+              <div class="ans-val" id="task-ans"></div>
+              <div style="font-size:11px; color:#94a3b8; margin-top:4px;" id="task-grader-meta"></div>
+              <ul class="trace-list" id="task-trace"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">4-Gate Model-Independent Validation Certificate</div>
+            <div id="gates-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BENCHMARK SUITE -->
+    <section id="tab-benchmark" class="hidden">
+      <div class="card">
+        <div class="card-title">Run Batch Frontier Model Evaluation</div>
+        <div class="controls-bar">
+          <div class="field">
+            <label>Provider</label>
+            <select id="batch-provider" onchange="syncModelDropdown('batch')"></select>
+          </div>
+          <div class="field" style="flex:1.5;">
+            <label>Model Preset / Custom ID</label>
+            <input type="text" id="batch-model" value="gemini-2.5-flash" />
+          </div>
+          <div class="field" style="flex:1.6;">
+            <label>API Key (Free Google AI Studio or OpenRouter Key)</label>
+            <input type="password" id="batch-key" placeholder="AIza... or sk-or-v1-..." />
+          </div>
+          <div class="field" style="max-width:110px;">
+            <label>Max Tasks</label>
+            <input type="number" id="batch-limit" value="15" min="1" max="100" />
+          </div>
+          <div class="field" style="max-width:120px;">
+            <label>Delay (sec)</label>
+            <input type="number" id="batch-delay" value="0.5" step="0.5" min="0" />
+          </div>
+          <button class="btn btn-amber" id="btn-batch" onclick="runBatchEval()">Run Benchmark</button>
+        </div>
+        <div id="batch-status" style="font-size:12px; color:var(--accent);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Evaluated Models Leaderboard</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Model</th>
+              <th>Overall Accuracy</th>
+              <th>Gauge Dial</th>
+              <th>Flow Tracing</th>
+              <th>Sensor Audit</th>
+              <th>Causal Valve</th>
+              <th>Alarm Grid</th>
+              <th>Avg Latency</th>
+              <th>Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2col" id="diag-section">
+        <div class="card">
+          <div class="card-title"><span id="diag-title">Capability & Perturbation Breakdown</span></div>
+          <div id="bars-capability"></div>
+          <hr style="border-color:var(--border); margin:16px 0;" />
+          <div class="card-title"><span>Robustness Across Visual Perturbations</span></div>
+          <div id="bars-perturbation"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Diagnostic Error Taxonomy (Failure Modes)</span></div>
+          <div id="bars-errors"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let CONFIG = {};
+    let DATASET = null;
+    let EVALUATIONS = [];
+    let CURRENT_ITEM = null;
+    let CURRENT_SOURCE = 'benchmark';
+
+    async function init() {
+      const [cfgRes, dsRes] = await Promise.all([fetch('/api/config'), fetch('/api/dataset')]);
+      CONFIG = await cfgRes.json();
+      const data = await dsRes.json();
+      DATASET = data.manifest;
+      EVALUATIONS = data.evaluations || [];
+
+      populateSelectors();
+      refreshKPIs();
+      selectDatasetItem(0);
+      renderLeaderboard();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-explorer').classList.toggle('hidden', tab !== 'explorer');
+      document.getElementById('tab-benchmark').classList.toggle('hidden', tab !== 'benchmark');
+    }
+
+    function populateSelectors() {
+      const selItem = document.getElementById('sel-item');
+      selItem.innerHTML = DATASET.items.map((it, idx) =>
+        `<option value="${idx}">#${it.index} · ${it.task.task_id} [${it.task.task_family} | ${it.task.difficulty} | ${it.task.perturbation_profile}]</option>`
+      ).join('');
+
+      document.getElementById('sel-family').innerHTML = CONFIG.task_families.map(f => `<option value="${f}">${f}</option>`).join('');
+      document.getElementById('sel-diff').innerHTML = CONFIG.difficulty_levels.map(d => `<option value="${d}" ${d==='medium'?'selected':''}>${d}</option>`).join('');
+      document.getElementById('sel-pert').innerHTML = CONFIG.perturbation_profiles.map(p => `<option value="${p}">${p}</option>`).join('');
+
+      const providers = Object.keys(CONFIG.provider_presets);
+      ['probe', 'batch'].forEach(prefix => {
+        document.getElementById(`${prefix}-provider`).innerHTML = providers.map(p => `<option value="${p}">${p}</option>`).join('');
+        syncModelDropdown(prefix);
+      });
+    }
+
+    function syncModelDropdown(prefix) {
+      const prov = document.getElementById(`${prefix}-provider`).value;
+      const models = CONFIG.provider_presets[prov] || [];
+      if (models.length) document.getElementById(`${prefix}-model`).value = models[0];
+    }
+
+    function refreshKPIs() {
+      document.getElementById('kpi-total').textContent = DATASET.total_tasks;
+      document.getElementById('kpi-passrate').textContent = `4-Gate Pass Rate: ${(DATASET.validation_pass_rate * 100).toFixed(1)}%`;
+      document.getElementById('kpi-digest').textContent = DATASET.repeatability_digest;
+
+      const blind = EVALUATIONS.find(e => e.model === 'blind_text_only_prior');
+      const ocr = EVALUATIONS.find(e => e.model === 'ocr_shortcut_no_geometry');
+      document.getElementById('kpi-blind').textContent = blind ? `${(blind.overall_accuracy * 100).toFixed(1)}%` : '--';
+      document.getElementById('kpi-ocr').textContent = ocr ? `${(ocr.overall_accuracy * 100).toFixed(1)}%` : '--';
+    }
+
+    function selectDatasetItem(idx) {
+      const item = DATASET.items[Number(idx)];
+      CURRENT_ITEM = item;
+      CURRENT_SOURCE = 'benchmark';
+      renderItemView(item, `/dataset-media/${item.task.image_filename}`);
+    }
+
+    function renderItemView(item, imgUrl) {
+      const t = item.task;
+      document.getElementById('task-img').src = imgUrl + `?t=${Date.now()}`;
+      document.getElementById('task-tags').innerHTML = [
+        `ID: ${t.task_id}`,
+        `CAPABILITY: ${t.capability_name}`,
+        `DIFFICULTY: ${t.difficulty.toUpperCase()}`,
+        `PERTURBATION: ${t.perturbation_profile.toUpperCase()}`,
+        `SHA256: ${item.image_sha256}`
+      ].map(x => `<span class="tag">${x}</span>`).join('');
+
+      document.getElementById('task-question').textContent = t.question;
+      document.getElementById('task-hint').textContent = t.answer_format_hint;
+      document.getElementById('task-impact').textContent = t.real_world_impact;
+      document.getElementById('task-ans').textContent = t.reference_answer_display;
+      document.getElementById('task-grader-meta').textContent =
+        `Deterministic Grader: ${t.grader.grader_type} | Blind Random-Guess Prior: ${(t.grader.random_guess_prob * 100).toFixed(1)}%`;
+      document.getElementById('task-trace').innerHTML = t.derivation_trace.map(line => `<li>${line}</li>`).join('');
+
+      document.getElementById('gates-container').innerHTML = item.validation.gates.map(g => `
+        <div class="gate-item">
+          <div class="gate-hdr">
+            <span>${g.gate_name}</span>
+            <span class="${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ PASSED' : '✗ FAILED'}</span>
+          </div>
+          <div style="color:var(--muted); margin-top:3px;">${g.notes}</div>
+          <div style="font-family:Consolas,monospace; color:#93c5fd; margin-top:4px; font-size:11px;">
+            ${JSON.stringify(g.metrics)}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('probe-output').classList.add('hidden');
+    }
+
+    function toggleAnswer() {
+      document.getElementById('answer-panel').classList.toggle('hidden');
+    }
+
+    async function synthesizeCustom() {
+      const btn = document.getElementById('btn-synth');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/synthesize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            seed: Number(document.getElementById('inp-seed').value),
+            task_family: document.getElementById('sel-family').value,
+            difficulty: document.getElementById('sel-diff').value,
+            perturbation_profile: document.getElementById('sel-pert').value,
+          }),
+        });
+        const data = await res.json();
+        CURRENT_ITEM = data.item;
+        CURRENT_SOURCE = 'live';
+        renderItemView(data.item, data.image_url);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runSingleProbe() {
+      const btn = document.getElementById('btn-probe');
+      const box = document.getElementById('probe-output');
+      btn.disabled = true;
+      box.classList.remove('hidden');
+      box.innerHTML = `<div style="color:var(--accent); font-size:13px;">Querying model & running deterministic grader...</div>`;
+      try {
+        const res = await fetch('/api/probe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            source: CURRENT_SOURCE,
+            task_dict: CURRENT_ITEM.task,
+            provider: document.getElementById('probe-provider').value,
+            model: document.getElementById('probe-model').value,
+            api_key: document.getElementById('probe-key').value || null,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'API Error');
+        const g = data.grade;
+        box.innerHTML = `
+          <div class="gate-item" style="margin-top:8px;">
+            <div class="gate-hdr">
+              <span>${data.provider} / ${data.model} (${data.latency_ms} ms)</span>
+              <span class="${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ CORRECT (1.0)' : '✗ INCORRECT (0.0) · ' + g.error_mode}</span>
+            </div>
+            <div style="margin-top:4px;">Extracted: <code>${g.extracted_answer}</code> | Reference: <code>${g.reference_answer}</code></div>
+            <div style="color:var(--muted); margin-top:2px;">Diagnostic: ${g.diagnostic_note}</div>
+            <pre class="resp">${data.raw_response}</pre>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="gate-item fail">Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runBatchEval() {
+      const btn = document.getElementById('btn-batch');
+      const st = document.getElementById('batch-status');
+      btn.disabled = true;
+      st.textContent = 'Running batch evaluation across synthetic images... please wait.';
+      try {
+        const res = await fetch('/api/evaluate-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: document.getElementById('batch-provider').value,
+            model: document.getElementById('batch-model').value,
+            api_key: document.getElementById('batch-key').value || null,
+            limit: Number(document.getElementById('batch-limit').value),
+            delay: Number(document.getElementById('batch-delay').value),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Batch evaluation failed');
+
+        const dsRes = await fetch('/api/dataset');
+        const full = await dsRes.json();
+        EVALUATIONS = full.evaluations || [];
+        refreshKPIs();
+        renderLeaderboard();
+        inspectEval(EVALUATIONS.findIndex(e => e.model === data.summary.model && e.provider === data.summary.provider));
+        st.textContent = `Completed! Overall Accuracy: ${(data.summary.overall_accuracy * 100).toFixed(1)}% (${data.summary.correct_tasks}/${data.summary.total_tasks})`;
+      } catch (err) {
+        st.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function fmtCell(obj) {
+      if (!obj) return '--';
+      return `${(obj.accuracy * 100).toFixed(0)}% (${obj.correct}/${obj.total})`;
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-body');
+      const sorted = [...EVALUATIONS].sort((a, b) => b.overall_accuracy - a.overall_accuracy);
+      tbody.innerHTML = sorted.map((ev, i) => {
+        const c = ev.accuracy_by_capability || {};
+        const origIdx = EVALUATIONS.indexOf(ev);
+        return `
+          <tr>
+            <td><span class="tag">${ev.provider}</span></td>
+            <td style="font-family:Consolas,monospace; font-weight:700;">${ev.model}</td>
+            <td style="font-weight:800; color:#38bdf8;">${(ev.overall_accuracy * 100).toFixed(1)}% (${ev.correct_tasks}/${ev.total_tasks})</td>
+            <td>${fmtCell(c.fine_gauge_reading)}</td>
+            <td>${fmtCell(c.topological_flow_tracing)}</td>
+            <td>${fmtCell(c.cross_modal_sensor_audit)}</td>
+            <td>${fmtCell(c.counterfactual_valve_intervention)}</td>
+            <td>${fmtCell(c.annunciator_panel_counting)}</td>
+            <td>${ev.avg_latency_ms} ms</td>
+            <td><button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="inspectEval(${origIdx})">Diagnostics</button></td>
+          </tr>
+        `;
+      }).join('');
+      if (sorted.length) inspectEval(EVALUATIONS.indexOf(sorted[0]));
+    }
+
+    function renderBars(dictObj) {
+      return Object.entries(dictObj || {}).map(([k, v]) => {
+        const pct = (v.accuracy * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-lbl"><span>${k}</span><span>${pct}% (${v.correct}/${v.total})</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectEval(idx) {
+      const ev = EVALUATIONS[idx];
+      if (!ev) return;
+      document.getElementById('diag-title').textContent = `Capability Breakdown · ${ev.model}`;
+      document.getElementById('bars-capability').innerHTML = renderBars(ev.accuracy_by_capability);
+      document.getElementById('bars-perturbation').innerHTML = renderBars(ev.accuracy_by_perturbation);
+
+      const errs = Object.entries(ev.error_taxonomy || {}).sort((a, b) => b[1] - a[1]);
+      if (!errs.length) {
+        document.getElementById('bars-errors').innerHTML = `<div class="pass">Zero failures recorded!</div>`;
+      } else {
+        const maxCnt = errs[0][1];
+        document.getElementById('bars-errors').innerHTML = errs.map(([mode, cnt]) => `
+          <div class="bar-row">
+            <div class="bar-lbl"><span>${mode}</span><span>${cnt} cases</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxCnt) * 100}%; background:#ef4444;"></div></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

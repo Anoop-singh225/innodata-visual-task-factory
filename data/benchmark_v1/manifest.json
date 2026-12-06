@@ -1,0 +1,4608 @@
+{
+  "benchmark_name": "IndusSight Safety-Critical Industrial Visual Benchmark",
+  "version": "1.0.0",
+  "base_seed": 2026,
+  "total_tasks": 25,
+  "validated_tasks": 25,
+  "validation_pass_rate": 1.0,
+  "repeatability_digest": "7ad08b05440046ad",
+  "task_families": [
+    "fine_gauge_reading",
+    "topological_flow_tracing",
+    "cross_modal_sensor_audit",
+    "counterfactual_valve_intervention",
+    "annunciator_panel_counting"
+  ],
+  "difficulty_levels": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "perturbation_profiles": [
+    "clean",
+    "specular_glare",
+    "camera_skew",
+    "low_light_grain",
+    "motion_defocus"
+  ],
+  "items": [
+    {
+      "index": 1,
+      "image_sha256": "62c21f786be09337",
+      "task": {
+        "task_id": "IND-001-FINE",
+        "seed": 2026,
+        "task_family": "fine_gauge_reading",
+        "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+        "difficulty": "easy",
+        "perturbation_profile": "clean",
+        "image_filename": "images/task_001_s2026_fine_g.png",
+        "question": "Inspect the mechanical analog dial labeled 'G-475' (PURGE LINE) in Section A. Do NOT rely on Section B's digital transmitter table, as a transmitter channel may be experiencing sensor drift. What numeric pressure/process value in BAR is indicated by the red needle on analog gauge G-475?",
+        "answer_format_hint": "Respond with ONLY the numeric value in BAR (e.g., 125 or 72.5). Accepted precision tolerance: \u00b12.5 BAR.",
+        "reference_answer_display": "130",
+        "grader": {
+          "grader_type": "numeric_tolerance",
+          "reference_answer": 130.0,
+          "tolerance": 2.5,
+          "candidate_space": [
+            "[0..160] step 2.5"
+          ],
+          "random_guess_prob": 0.0312
+        },
+        "derivation_trace": [
+          "Target analog gauge 'G-475' scale: [0, 160] BAR (major=20, minor=5).",
+          "True physical needle angle = 354.375\u00b0 along 270\u00b0 clockwise sweep from 135.0\u00b0.",
+          "Note: Linked digital channel shows a drifted value, so visual needle interpolation on G-475 is mandatory.",
+          "Exact ground-truth reading = 130 BAR (\u00b12.5)."
+        ],
+        "real_world_impact": "Autonomous plant-inspection robots reading legacy Bourdon gauges must interpolate needle angles accurately without being misled by faulty PLC transmitters.",
+        "scene_digest": "744927b55d8cde3b"
+      },
+      "validation": {
+        "task_id": "IND-001-FINE",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 54,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 333.98,
+              "per_gauge_rgb_deltas": [
+                337.68,
+                335.12,
+                333.98
+              ],
+              "global_edge_energy": 9.658
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0312,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "angle_to_value_error": 0.0,
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-2951-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-381",
+            "subsystem": "REACTOR JACKET",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 260.0,
+            "needle_angle_deg": 369.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-394",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 85.0,
+            "needle_angle_deg": 364.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-475",
+            "subsystem": "PURGE LINE",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 130.0,
+            "needle_angle_deg": 354.375,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-381",
+            "displayed_value": 260.0,
+            "true_analog_value": 260.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-394",
+            "displayed_value": 85.0,
+            "true_analog_value": 85.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-475",
+            "displayed_value": 92.0,
+            "true_analog_value": 130.0,
+            "unit": "BAR",
+            "fault_type": "DRIFT_LOW"
+          }
+        ],
+        "active_manifolds": [
+          "M-E"
+        ],
+        "cf_unique_valve_id": "V-12"
+      }
+    },
+    {
+      "index": 2,
+      "image_sha256": "244c28eee3b97a55",
+      "task": {
+        "task_id": "IND-002-TOPO",
+        "seed": 2163,
+        "task_family": "topological_flow_tracing",
+        "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+        "difficulty": "easy",
+        "perturbation_profile": "camera_skew",
+        "image_filename": "images/task_002_s2163_topolo.png",
+        "question": "Trace the pressurized fluid paths in Section C (P&ID Valve-Flow Topology) starting from both supply headers (SRC-1 and SRC-2) to the output manifolds (M-B, M-C, M-F). Green [OPEN] valves transmit flow, red [SHUT] valves block flow, and yellow semicircular arcs indicate non-connecting pipe bridges jumping over intermediate lines. Which output manifold(s) currently receive active flow?",
+        "answer_format_hint": "Respond with ONLY the comma-separated manifold IDs in alphabetical order (e.g., M-A, M-C) or NONE if all manifolds are blocked.",
+        "reference_answer_display": "M-F",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "M-F"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "M-B",
+            "M-C",
+            "M-F"
+          ],
+          "random_guess_prob": 0.1429
+        },
+        "derivation_trace": [
+          "Supply sources pressurized: ['SRC-1', 'SRC-2'].",
+          "Open valves: ['V-23', 'V-66', 'V-85']; Shut valves: ['V-27', 'V-70', 'V-79'].",
+          "Non-connecting bridge jumps (lanes): [].",
+          "Exact BFS graph reachability yields active manifolds: ['M-F']."
+        ],
+        "real_world_impact": "Misidentifying pressurized lines or mistaking a P&ID bridge jump for a soldered pipe junction during Lockout/Tagout (LOTO) maintenance risks hazardous line-break releases.",
+        "scene_digest": "4f575f4eac111732"
+      },
+      "validation": {
+        "task_id": "IND-002-TOPO",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 57,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 350.67,
+              "per_gauge_rgb_deltas": [
+                350.67,
+                350.8,
+                352.73
+              ],
+              "global_edge_energy": 10.349
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.1429,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_manifolds": [
+                "M-F"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-9592-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-317",
+            "subsystem": "PURGE LINE",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 145.0,
+            "needle_angle_deg": 379.688,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-422",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 130.0,
+            "needle_angle_deg": 252.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-430",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 260.0,
+            "needle_angle_deg": 310.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-317",
+            "displayed_value": 145.0,
+            "true_analog_value": 145.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-422",
+            "displayed_value": 130.0,
+            "true_analog_value": 130.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-430",
+            "displayed_value": 356.0,
+            "true_analog_value": 260.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          }
+        ],
+        "active_manifolds": [
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-70"
+      }
+    },
+    {
+      "index": 3,
+      "image_sha256": "49743a48e5986c64",
+      "task": {
+        "task_id": "IND-003-CROS",
+        "seed": 2300,
+        "task_family": "cross_modal_sensor_audit",
+        "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+        "difficulty": "easy",
+        "perturbation_profile": "motion_defocus",
+        "image_filename": "images/task_003_s2300_cross_.png",
+        "question": "Cross-check every digital transmitter readout in Section B (PLC Telemetry) against its linked primary mechanical analog gauge in Section A. Exactly one PLC channel is suffering from transmitter drift or a stuck-zero fault and disagrees significantly with its analog dial. Which digital channel ID is faulty?",
+        "answer_format_hint": "Respond with ONLY the faulty channel ID from {CH-1, CH-2, CH-3} (e.g., CH-2).",
+        "reference_answer_display": "CH-2",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "CH-2",
+          "tolerance": null,
+          "candidate_space": [
+            "CH-1",
+            "CH-2",
+            "CH-3"
+          ],
+          "random_guess_prob": 0.3333
+        },
+        "derivation_trace": [
+          "Audited 3 paired analog-to-digital channels.",
+          "CH-1 (G-155): Analog=115.0 BAR vs Digital=115.0 BAR -> \u0394=0.0 (HEALTHY)",
+          "CH-2 (G-181): Analog=110.0 kPa vs Digital=35.0 kPa -> \u0394=75.0 (DRIFT_LOW)",
+          "CH-3 (G-199): Analog=90.0 PSI vs Digital=90.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "Unique faulty channel = CH-2."
+        ],
+        "real_world_impact": "Detects silent transmitter calibration drift or frozen SCADA readings (e.g. Three Mile Island / refinery overfill incidents) by cross-verifying digital telemetry against mechanical dials.",
+        "scene_digest": "5d299dc77f6aea60"
+      },
+      "validation": {
+        "task_id": "IND-003-CROS",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 54,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 305.45,
+              "per_gauge_rgb_deltas": [
+                306.16,
+                305.45,
+                306.07
+              ],
+              "global_edge_energy": 6.963
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.3333,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "detected_fault_channels": [
+                "CH-2"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-8690-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-155",
+            "subsystem": "BOILER LOOP",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 115.0,
+            "needle_angle_deg": 329.062,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-181",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 110.0,
+            "needle_angle_deg": 234.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-199",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 90.0,
+            "needle_angle_deg": 256.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-155",
+            "displayed_value": 115.0,
+            "true_analog_value": 115.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-181",
+            "displayed_value": 35.0,
+            "true_analog_value": 110.0,
+            "unit": "kPa",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-199",
+            "displayed_value": 90.0,
+            "true_analog_value": 90.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A"
+        ],
+        "cf_unique_valve_id": "V-42"
+      }
+    },
+    {
+      "index": 4,
+      "image_sha256": "726241e8058fcf7c",
+      "task": {
+        "task_id": "IND-004-COUN",
+        "seed": 2437,
+        "task_family": "counterfactual_valve_intervention",
+        "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+        "difficulty": "easy",
+        "perturbation_profile": "specular_glare",
+        "image_filename": "images/task_004_s2437_counte.png",
+        "question": "Examine the P&ID piping network in Section C. Suppose an operator may toggle the state of ONLY ONE valve (OPEN -> SHUT or SHUT -> OPEN). Which single valve ID must be toggled to deliver active flow to currently unpressurized manifold 'M-C' while keeping all currently active manifolds (M-A) supplied?",
+        "answer_format_hint": "Respond with ONLY the single valve ID from {V-25, V-33, V-65, V-67, V-82, V-88} (e.g., V-25).",
+        "reference_answer_display": "V-82",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "V-82",
+          "tolerance": null,
+          "candidate_space": [
+            "V-25",
+            "V-33",
+            "V-65",
+            "V-67",
+            "V-82",
+            "V-88"
+          ],
+          "random_guess_prob": 0.1667
+        },
+        "derivation_trace": [
+          "Baseline active manifolds: ['M-A']; Counterfactual mode='energize' on 'M-C'.",
+          "Toggle V-25 -> active manifolds = []",
+          "Toggle V-33 -> active manifolds = ['M-A']",
+          "Toggle V-65 -> active manifolds = ['M-A']",
+          "Toggle V-67 -> active manifolds = []",
+          "Toggle V-82 -> active manifolds = ['M-A', 'M-C']",
+          "Toggle V-88 -> active manifolds = ['M-A']",
+          "Exhaustive single-valve simulation confirms unique winning valve: V-82."
+        ],
+        "real_world_impact": "Emergency shutdown & bypass routing requires AI copilots to reason causally about single-point valve operations without inadvertently starving critical cooling loops.",
+        "scene_digest": "2adb233a1ba3cb88"
+      },
+      "validation": {
+        "task_id": "IND-004-COUN",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 54,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 303.05,
+              "per_gauge_rgb_deltas": [
+                303.05,
+                336.05,
+                334.43
+              ],
+              "global_edge_energy": 9.381
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.1667,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "winning_single_valves": [
+                "V-82"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-9256-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-155",
+            "subsystem": "FEED PUMP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 250.0,
+            "needle_angle_deg": 360.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-249",
+            "subsystem": "TURBINE INLET",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 60.0,
+            "needle_angle_deg": 236.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-266",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 100.0,
+            "needle_angle_deg": 270.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-155",
+            "displayed_value": 0.0,
+            "true_analog_value": 250.0,
+            "unit": "kPa",
+            "fault_type": "STUCK_ZERO"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-249",
+            "displayed_value": 60.0,
+            "true_analog_value": 60.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-266",
+            "displayed_value": 100.0,
+            "true_analog_value": 100.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A"
+        ],
+        "cf_unique_valve_id": "V-82"
+      }
+    },
+    {
+      "index": 5,
+      "image_sha256": "58ee7023f614fc88",
+      "task": {
+        "task_id": "IND-005-ANNU",
+        "seed": 2574,
+        "task_family": "annunciator_panel_counting",
+        "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+        "difficulty": "easy",
+        "perturbation_profile": "low_light_grain",
+        "image_filename": "images/task_005_s2574_annunc.png",
+        "question": "Inspect Section D (Alarm Matrix), which is organized by rows R1..R3 and columns C1..C4. Identify the exact grid coordinate(s) (in R#C# format) of every alarm tile currently showing status 'CRIT' (critical red alarm). Do not include 'WARN' or 'OK' tiles.",
+        "answer_format_hint": "Respond with ONLY the comma-separated grid coordinates in sorted order (e.g., R1C2, R3C4).",
+        "reference_answer_display": "R2C1, R2C3, R3C2",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "R2C1",
+            "R2C3",
+            "R3C2"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "R1C1",
+            "R1C2",
+            "R1C3",
+            "R1C4",
+            "R2C1",
+            "R2C2",
+            "R2C3",
+            "R2C4",
+            "R3C1",
+            "R3C2",
+            "R3C3",
+            "R3C4"
+          ],
+          "random_guess_prob": 0.0039
+        },
+        "derivation_trace": [
+          "Grid dimensions: 3x4 (12 total tiles).",
+          "CRIT tiles: [('R2C1', 'PMP-2'), ('R2C3', 'VLV-2'), ('R3C2', 'PMP-7')].",
+          "WARN distractors: [('R2C2', 'AUX-6')].",
+          "Exact coordinate set = ['R2C1', 'R2C3', 'R3C2']."
+        ],
+        "real_world_impact": "Control-room alarm floods require pinpointing exact row/column coordinates of critical red trips amid amber warnings without row-column transposition errors.",
+        "scene_digest": "daa3ee4ca1ab6528"
+      },
+      "validation": {
+        "task_id": "IND-005-ANNU",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 53,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 304.81,
+              "per_gauge_rgb_deltas": [
+                304.81,
+                307.19,
+                306.97
+              ],
+              "global_edge_energy": 15.982
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0039,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_crit_coords": [
+                "R2C1",
+                "R2C3",
+                "R3C2"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-1632-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-122",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 60.0,
+            "needle_angle_deg": 216.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-281",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 20.0,
+            "needle_angle_deg": 189.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-295",
+            "subsystem": "COOLANT HDR",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 140.0,
+            "needle_angle_deg": 371.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-122",
+            "displayed_value": 0.0,
+            "true_analog_value": 60.0,
+            "unit": "PSI",
+            "fault_type": "STUCK_ZERO"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-281",
+            "displayed_value": 20.0,
+            "true_analog_value": 20.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-295",
+            "displayed_value": 140.0,
+            "true_analog_value": 140.0,
+            "unit": "BAR",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-B"
+        ],
+        "cf_unique_valve_id": "V-49"
+      }
+    },
+    {
+      "index": 6,
+      "image_sha256": "1f320e0b1eae6d1b",
+      "task": {
+        "task_id": "IND-006-FINE",
+        "seed": 2711,
+        "task_family": "fine_gauge_reading",
+        "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+        "difficulty": "medium",
+        "perturbation_profile": "specular_glare",
+        "image_filename": "images/task_006_s2711_fine_g.png",
+        "question": "Inspect the mechanical analog dial labeled 'G-346' (COOLANT HDR) in Section A. Do NOT rely on Section B's digital transmitter table, as a transmitter channel may be experiencing sensor drift. What numeric pressure/process value in PSI is indicated by the red needle on analog gauge G-346?",
+        "answer_format_hint": "Respond with ONLY the numeric value in PSI (e.g., 125 or 72.5). Accepted precision tolerance: \u00b12.5 PSI.",
+        "reference_answer_display": "20",
+        "grader": {
+          "grader_type": "numeric_tolerance",
+          "reference_answer": 20.0,
+          "tolerance": 2.5,
+          "candidate_space": [
+            "[0..100] step 2.5"
+          ],
+          "random_guess_prob": 0.05
+        },
+        "derivation_trace": [
+          "Target analog gauge 'G-346' scale: [0, 100] PSI (major=20, minor=5).",
+          "True physical needle angle = 189.0\u00b0 along 270\u00b0 clockwise sweep from 135.0\u00b0.",
+          "Note: Linked digital channel shows a drifted value, so visual needle interpolation on G-346 is mandatory.",
+          "Exact ground-truth reading = 20 PSI (\u00b12.5)."
+        ],
+        "real_world_impact": "Autonomous plant-inspection robots reading legacy Bourdon gauges must interpolate needle angles accurately without being misled by faulty PLC transmitters.",
+        "scene_digest": "2c8e475bb22cdd25"
+      },
+      "validation": {
+        "task_id": "IND-006-FINE",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 70,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 277.43,
+              "per_gauge_rgb_deltas": [
+                327.2,
+                277.43,
+                337.36,
+                336.98
+              ],
+              "global_edge_energy": 10.758
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.05,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "angle_to_value_error": 0.0,
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5233-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-291",
+            "subsystem": "TURBINE INLET",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 120.0,
+            "needle_angle_deg": 243.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-301",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 170.0,
+            "needle_angle_deg": 249.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-346",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 20.0,
+            "needle_angle_deg": 189.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-411",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 170.0,
+            "needle_angle_deg": 364.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-291",
+            "displayed_value": 120.0,
+            "true_analog_value": 120.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-301",
+            "displayed_value": 170.0,
+            "true_analog_value": 170.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-346",
+            "displayed_value": 0.0,
+            "true_analog_value": 20.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-411",
+            "displayed_value": 170.0,
+            "true_analog_value": 170.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-C",
+          "M-E",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-62"
+      }
+    },
+    {
+      "index": 7,
+      "image_sha256": "578f3c7ea92b65f4",
+      "task": {
+        "task_id": "IND-007-TOPO",
+        "seed": 2848,
+        "task_family": "topological_flow_tracing",
+        "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+        "difficulty": "medium",
+        "perturbation_profile": "low_light_grain",
+        "image_filename": "images/task_007_s2848_topolo.png",
+        "question": "Trace the pressurized fluid paths in Section C (P&ID Valve-Flow Topology) starting from both supply headers (SRC-1 and SRC-2) to the output manifolds (M-B, M-D, M-E, M-F). Green [OPEN] valves transmit flow, red [SHUT] valves block flow, and yellow semicircular arcs indicate non-connecting pipe bridges jumping over intermediate lines. Which output manifold(s) currently receive active flow?",
+        "answer_format_hint": "Respond with ONLY the comma-separated manifold IDs in alphabetical order (e.g., M-A, M-C) or NONE if all manifolds are blocked.",
+        "reference_answer_display": "M-D, M-F",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "M-D",
+            "M-F"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "M-B",
+            "M-D",
+            "M-E",
+            "M-F"
+          ],
+          "random_guess_prob": 0.0667
+        },
+        "derivation_trace": [
+          "Supply sources pressurized: ['SRC-1', 'SRC-2'].",
+          "Open valves: ['V-19', 'V-35', 'V-36', 'V-61', 'V-68']; Shut valves: ['V-33', 'V-42', 'V-65'].",
+          "Non-connecting bridge jumps (lanes): [].",
+          "Exact BFS graph reachability yields active manifolds: ['M-D', 'M-F']."
+        ],
+        "real_world_impact": "Misidentifying pressurized lines or mistaking a P&ID bridge jump for a soldered pipe junction during Lockout/Tagout (LOTO) maintenance risks hazardous line-break releases.",
+        "scene_digest": "8757ce5983276caa"
+      },
+      "validation": {
+        "task_id": "IND-007-TOPO",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 70,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 300.7,
+              "per_gauge_rgb_deltas": [
+                303.82,
+                300.7,
+                303.0,
+                303.78
+              ],
+              "global_edge_energy": 20.324
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0667,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_manifolds": [
+                "M-D",
+                "M-F"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-9883-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-112",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 70.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-162",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 65.0,
+            "needle_angle_deg": 310.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-175",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 140.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-439",
+            "subsystem": "FEED PUMP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 20.0,
+            "needle_angle_deg": 153.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-112",
+            "displayed_value": 70.0,
+            "true_analog_value": 70.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-162",
+            "displayed_value": 95.0,
+            "true_analog_value": 65.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-175",
+            "displayed_value": 140.0,
+            "true_analog_value": 140.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-439",
+            "displayed_value": 20.0,
+            "true_analog_value": 20.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-D",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-42"
+      }
+    },
+    {
+      "index": 8,
+      "image_sha256": "ded1f70987072377",
+      "task": {
+        "task_id": "IND-008-CROS",
+        "seed": 2985,
+        "task_family": "cross_modal_sensor_audit",
+        "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+        "difficulty": "medium",
+        "perturbation_profile": "clean",
+        "image_filename": "images/task_008_s2985_cross_.png",
+        "question": "Cross-check every digital transmitter readout in Section B (PLC Telemetry) against its linked primary mechanical analog gauge in Section A. Exactly one PLC channel is suffering from transmitter drift or a stuck-zero fault and disagrees significantly with its analog dial. Which digital channel ID is faulty?",
+        "answer_format_hint": "Respond with ONLY the faulty channel ID from {CH-1, CH-2, CH-3, CH-4} (e.g., CH-2).",
+        "reference_answer_display": "CH-3",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "CH-3",
+          "tolerance": null,
+          "candidate_space": [
+            "CH-1",
+            "CH-2",
+            "CH-3",
+            "CH-4"
+          ],
+          "random_guess_prob": 0.25
+        },
+        "derivation_trace": [
+          "Audited 4 paired analog-to-digital channels.",
+          "CH-1 (G-157): Analog=130.0 BAR vs Digital=130.0 BAR -> \u0394=0.0 (HEALTHY)",
+          "CH-2 (G-226): Analog=30.0 PSI vs Digital=30.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "CH-3 (G-275): Analog=160.0 PSI vs Digital=256.0 PSI -> \u0394=96.0 (DRIFT_HIGH)",
+          "CH-4 (G-330): Analog=80.0 PSI vs Digital=80.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "Unique faulty channel = CH-3."
+        ],
+        "real_world_impact": "Detects silent transmitter calibration drift or frozen SCADA readings (e.g. Three Mile Island / refinery overfill incidents) by cross-verifying digital telemetry against mechanical dials.",
+        "scene_digest": "21ae21a4c915b19f"
+      },
+      "validation": {
+        "task_id": "IND-008-CROS",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 72,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 336.09,
+              "per_gauge_rgb_deltas": [
+                336.98,
+                336.98,
+                336.09,
+                337.36
+              ],
+              "global_edge_energy": 11.133
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.25,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "detected_fault_channels": [
+                "CH-3"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-6759-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-157",
+            "subsystem": "COOLANT HDR",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 130.0,
+            "needle_angle_deg": 354.375,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-226",
+            "subsystem": "TURBINE INLET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 30.0,
+            "needle_angle_deg": 175.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-275",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 160.0,
+            "needle_angle_deg": 243.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-330",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 80.0,
+            "needle_angle_deg": 351.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-157",
+            "displayed_value": 130.0,
+            "true_analog_value": 130.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-226",
+            "displayed_value": 30.0,
+            "true_analog_value": 30.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-275",
+            "displayed_value": 256.0,
+            "true_analog_value": 160.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-330",
+            "displayed_value": 80.0,
+            "true_analog_value": 80.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-79"
+      }
+    },
+    {
+      "index": 9,
+      "image_sha256": "18b47dec1df2f5f7",
+      "task": {
+        "task_id": "IND-009-COUN",
+        "seed": 3122,
+        "task_family": "counterfactual_valve_intervention",
+        "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+        "difficulty": "medium",
+        "perturbation_profile": "camera_skew",
+        "image_filename": "images/task_009_s3122_counte.png",
+        "question": "Examine the P&ID piping network in Section C. Suppose an operator may toggle the state of ONLY ONE valve (OPEN -> SHUT or SHUT -> OPEN). Which single valve ID must be toggled to deliver active flow to currently unpressurized manifold 'M-C' while keeping all currently active manifolds (M-B, M-E, M-F) supplied?",
+        "answer_format_hint": "Respond with ONLY the single valve ID from {V-18, V-38, V-39, V-45, V-47, V-52, V-73, V-85} (e.g., V-18).",
+        "reference_answer_display": "V-38",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "V-38",
+          "tolerance": null,
+          "candidate_space": [
+            "V-18",
+            "V-38",
+            "V-39",
+            "V-45",
+            "V-47",
+            "V-52",
+            "V-73",
+            "V-85"
+          ],
+          "random_guess_prob": 0.125
+        },
+        "derivation_trace": [
+          "Baseline active manifolds: ['M-B', 'M-E', 'M-F']; Counterfactual mode='energize' on 'M-C'.",
+          "Toggle V-18 -> active manifolds = ['M-E', 'M-F']",
+          "Toggle V-38 -> active manifolds = ['M-B', 'M-C', 'M-E', 'M-F']",
+          "Toggle V-39 -> active manifolds = ['M-B', 'M-E', 'M-F']",
+          "Toggle V-45 -> active manifolds = ['M-B', 'M-E', 'M-F']",
+          "Toggle V-47 -> active manifolds = ['M-E', 'M-F']",
+          "Toggle V-52 -> active manifolds = ['M-B', 'M-E', 'M-F']",
+          "Toggle V-73 -> active manifolds = ['M-B', 'M-F']",
+          "Toggle V-85 -> active manifolds = ['M-B', 'M-E']",
+          "Exhaustive single-valve simulation confirms unique winning valve: V-38."
+        ],
+        "real_world_impact": "Emergency shutdown & bypass routing requires AI copilots to reason causally about single-point valve operations without inadvertently starving critical cooling loops.",
+        "scene_digest": "19e646247554ceab"
+      },
+      "validation": {
+        "task_id": "IND-009-COUN",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 70,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 346.47,
+              "per_gauge_rgb_deltas": [
+                346.47,
+                347.77,
+                353.31,
+                348.46
+              ],
+              "global_edge_energy": 11.788
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.125,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "winning_single_valves": [
+                "V-38"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-9805-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-221",
+            "subsystem": "PURGE LINE",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 30.0,
+            "needle_angle_deg": 185.625,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-244",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 170.0,
+            "needle_angle_deg": 364.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-385",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 70.0,
+            "needle_angle_deg": 324.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-496",
+            "subsystem": "REACTOR JACKET",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 240.0,
+            "needle_angle_deg": 351.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-221",
+            "displayed_value": 0.0,
+            "true_analog_value": 30.0,
+            "unit": "BAR",
+            "fault_type": "STUCK_ZERO"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-244",
+            "displayed_value": 170.0,
+            "true_analog_value": 170.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-385",
+            "displayed_value": 70.0,
+            "true_analog_value": 70.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-496",
+            "displayed_value": 240.0,
+            "true_analog_value": 240.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-B",
+          "M-E",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-38"
+      }
+    },
+    {
+      "index": 10,
+      "image_sha256": "aa58741679927c42",
+      "task": {
+        "task_id": "IND-010-ANNU",
+        "seed": 3259,
+        "task_family": "annunciator_panel_counting",
+        "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+        "difficulty": "medium",
+        "perturbation_profile": "motion_defocus",
+        "image_filename": "images/task_010_s3259_annunc.png",
+        "question": "Inspect Section D (Alarm Matrix), which is organized by rows R1..R4 and columns C1..C4. Identify the exact grid coordinate(s) (in R#C# format) of every alarm tile currently showing status 'CRIT' (critical red alarm). Do not include 'WARN' or 'OK' tiles.",
+        "answer_format_hint": "Respond with ONLY the comma-separated grid coordinates in sorted order (e.g., R1C2, R3C4).",
+        "reference_answer_display": "R1C1, R4C2, R4C3",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "R1C1",
+            "R4C2",
+            "R4C3"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "R1C1",
+            "R1C2",
+            "R1C3",
+            "R1C4",
+            "R2C1",
+            "R2C2",
+            "R2C3",
+            "R2C4",
+            "R3C1",
+            "R3C2",
+            "R3C3",
+            "R3C4",
+            "R4C1",
+            "R4C2",
+            "R4C3",
+            "R4C4"
+          ],
+          "random_guess_prob": 0.0039
+        },
+        "derivation_trace": [
+          "Grid dimensions: 4x4 (16 total tiles).",
+          "CRIT tiles: [('R1C1', 'VLV-4'), ('R4C2', 'FLW-8'), ('R4C3', 'PRS-2')].",
+          "WARN distractors: [('R1C3', 'FLW-1'), ('R3C2', 'VLV-6'), ('R4C1', 'GEN-3')].",
+          "Exact coordinate set = ['R1C1', 'R4C2', 'R4C3']."
+        ],
+        "real_world_impact": "Control-room alarm floods require pinpointing exact row/column coordinates of critical red trips amid amber warnings without row-column transposition errors.",
+        "scene_digest": "b80e6cab352fa7f6"
+      },
+      "validation": {
+        "task_id": "IND-010-ANNU",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 73,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 300.83,
+              "per_gauge_rgb_deltas": [
+                303.44,
+                302.83,
+                302.03,
+                300.83
+              ],
+              "global_edge_energy": 6.706
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0039,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_crit_coords": [
+                "R1C1",
+                "R4C2",
+                "R4C3"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-8155-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-139",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 35.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-159",
+            "subsystem": "TURBINE INLET",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 115.0,
+            "needle_angle_deg": 329.062,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-332",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 280.0,
+            "needle_angle_deg": 324.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-497",
+            "subsystem": "FEED PUMP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 60.0,
+            "needle_angle_deg": 189.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-139",
+            "displayed_value": 35.0,
+            "true_analog_value": 35.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-159",
+            "displayed_value": 115.0,
+            "true_analog_value": 115.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-332",
+            "displayed_value": 280.0,
+            "true_analog_value": 280.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-497",
+            "displayed_value": 0.0,
+            "true_analog_value": 60.0,
+            "unit": "kPa",
+            "fault_type": "DRIFT_LOW"
+          }
+        ],
+        "active_manifolds": [
+          "M-E",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-39"
+      }
+    },
+    {
+      "index": 11,
+      "image_sha256": "14309cd0b1cc08aa",
+      "task": {
+        "task_id": "IND-011-FINE",
+        "seed": 3396,
+        "task_family": "fine_gauge_reading",
+        "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+        "difficulty": "hard",
+        "perturbation_profile": "camera_skew",
+        "image_filename": "images/task_011_s3396_fine_g.png",
+        "question": "Inspect the mechanical analog dial labeled 'G-295' (PURGE LINE) in Section A. Do NOT rely on Section B's digital transmitter table, as a transmitter channel may be experiencing sensor drift. What numeric pressure/process value in PSI is indicated by the red needle on analog gauge G-295?",
+        "answer_format_hint": "Respond with ONLY the numeric value in PSI (e.g., 125 or 72.5). Accepted precision tolerance: \u00b15.0 PSI.",
+        "reference_answer_display": "130",
+        "grader": {
+          "grader_type": "numeric_tolerance",
+          "reference_answer": 130.0,
+          "tolerance": 5.0,
+          "candidate_space": [
+            "[0..200] step 5.0"
+          ],
+          "random_guess_prob": 0.05
+        },
+        "derivation_trace": [
+          "Target analog gauge 'G-295' scale: [0, 200] PSI (major=40, minor=10).",
+          "True physical needle angle = 310.5\u00b0 along 270\u00b0 clockwise sweep from 135.0\u00b0.",
+          "Note: Linked digital channel shows a drifted value, so visual needle interpolation on G-295 is mandatory.",
+          "Exact ground-truth reading = 130 PSI (\u00b15.0)."
+        ],
+        "real_world_impact": "Autonomous plant-inspection robots reading legacy Bourdon gauges must interpolate needle angles accurately without being misled by faulty PLC transmitters.",
+        "scene_digest": "1592d7636918c576"
+      },
+      "validation": {
+        "task_id": "IND-011-FINE",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 76,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 352.21,
+              "per_gauge_rgb_deltas": [
+                352.21,
+                353.56,
+                356.34,
+                356.0
+              ],
+              "global_edge_energy": 12.215
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.05,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "angle_to_value_error": 0.0,
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-8696-HAR",
+        "gauges": [
+          {
+            "gauge_id": "G-155",
+            "subsystem": "COOLANT HDR",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 20.0,
+            "needle_angle_deg": 168.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-186",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 12.5,
+            "needle_angle_deg": 168.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-213",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 385.0,
+            "needle_angle_deg": 394.875,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-295",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 130.0,
+            "needle_angle_deg": 310.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-155",
+            "displayed_value": 20.0,
+            "true_analog_value": 20.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-186",
+            "displayed_value": 12.5,
+            "true_analog_value": 12.5,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-213",
+            "displayed_value": 385.0,
+            "true_analog_value": 385.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-295",
+            "displayed_value": 0.0,
+            "true_analog_value": 130.0,
+            "unit": "PSI",
+            "fault_type": "STUCK_ZERO"
+          }
+        ],
+        "active_manifolds": [
+          "M-E"
+        ],
+        "cf_unique_valve_id": "V-54"
+      }
+    },
+    {
+      "index": 12,
+      "image_sha256": "2e0b47eddaad63c5",
+      "task": {
+        "task_id": "IND-012-TOPO",
+        "seed": 3533,
+        "task_family": "topological_flow_tracing",
+        "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+        "difficulty": "hard",
+        "perturbation_profile": "motion_defocus",
+        "image_filename": "images/task_012_s3533_topolo.png",
+        "question": "Trace the pressurized fluid paths in Section C (P&ID Valve-Flow Topology) starting from both supply headers (SRC-1 and SRC-2) to the output manifolds (M-A, M-B, M-E, M-F). Green [OPEN] valves transmit flow, red [SHUT] valves block flow, and yellow semicircular arcs indicate non-connecting pipe bridges jumping over intermediate lines. Which output manifold(s) currently receive active flow?",
+        "answer_format_hint": "Respond with ONLY the comma-separated manifold IDs in alphabetical order (e.g., M-A, M-C) or NONE if all manifolds are blocked.",
+        "reference_answer_display": "M-B",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "M-B"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "M-A",
+            "M-B",
+            "M-E",
+            "M-F"
+          ],
+          "random_guess_prob": 0.0667
+        },
+        "derivation_trace": [
+          "Supply sources pressurized: ['SRC-1', 'SRC-2'].",
+          "Open valves: ['V-38', 'V-43', 'V-78', 'V-80']; Shut valves: ['V-51', 'V-67', 'V-77', 'V-87'].",
+          "Non-connecting bridge jumps (lanes): [(1, 3)].",
+          "Exact BFS graph reachability yields active manifolds: ['M-B']."
+        ],
+        "real_world_impact": "Misidentifying pressurized lines or mistaking a P&ID bridge jump for a soldered pipe junction during Lockout/Tagout (LOTO) maintenance risks hazardous line-break releases.",
+        "scene_digest": "053fb6c5c047cc2e"
+      },
+      "validation": {
+        "task_id": "IND-012-TOPO",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 74,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 289.22,
+              "per_gauge_rgb_deltas": [
+                295.55,
+                291.91,
+                294.27,
+                289.22
+              ],
+              "global_edge_energy": 5.864
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0667,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_manifolds": [
+                "M-B"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-4008-HAR",
+        "gauges": [
+          {
+            "gauge_id": "G-195",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 100.0,
+            "needle_angle_deg": 270.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-319",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 175.0,
+            "needle_angle_deg": 292.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-423",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 210.0,
+            "needle_angle_deg": 276.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-443",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 55.0,
+            "needle_angle_deg": 283.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-195",
+            "displayed_value": 100.0,
+            "true_analog_value": 100.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-319",
+            "displayed_value": 175.0,
+            "true_analog_value": 175.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-423",
+            "displayed_value": 210.0,
+            "true_analog_value": 210.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-443",
+            "displayed_value": 85.0,
+            "true_analog_value": 55.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          }
+        ],
+        "active_manifolds": [
+          "M-B"
+        ],
+        "cf_unique_valve_id": "V-77"
+      }
+    },
+    {
+      "index": 13,
+      "image_sha256": "84b03e7e78b5ade4",
+      "task": {
+        "task_id": "IND-013-CROS",
+        "seed": 3670,
+        "task_family": "cross_modal_sensor_audit",
+        "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+        "difficulty": "hard",
+        "perturbation_profile": "specular_glare",
+        "image_filename": "images/task_013_s3670_cross_.png",
+        "question": "Cross-check every digital transmitter readout in Section B (PLC Telemetry) against its linked primary mechanical analog gauge in Section A. Exactly one PLC channel is suffering from transmitter drift or a stuck-zero fault and disagrees significantly with its analog dial. Which digital channel ID is faulty?",
+        "answer_format_hint": "Respond with ONLY the faulty channel ID from {CH-1, CH-2, CH-3, CH-4} (e.g., CH-2).",
+        "reference_answer_display": "CH-4",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "CH-4",
+          "tolerance": null,
+          "candidate_space": [
+            "CH-1",
+            "CH-2",
+            "CH-3",
+            "CH-4"
+          ],
+          "random_guess_prob": 0.25
+        },
+        "derivation_trace": [
+          "Audited 4 paired analog-to-digital channels.",
+          "CH-1 (G-140): Analog=65.0 PSI vs Digital=65.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "CH-2 (G-186): Analog=225.0 kPa vs Digital=225.0 kPa -> \u0394=0.0 (HEALTHY)",
+          "CH-3 (G-205): Analog=122.5 BAR vs Digital=122.5 BAR -> \u0394=0.0 (HEALTHY)",
+          "CH-4 (G-303): Analog=270.0 PSI vs Digital=0.0 PSI -> \u0394=270.0 (STUCK_ZERO)",
+          "Unique faulty channel = CH-4."
+        ],
+        "real_world_impact": "Detects silent transmitter calibration drift or frozen SCADA readings (e.g. Three Mile Island / refinery overfill incidents) by cross-verifying digital telemetry against mechanical dials.",
+        "scene_digest": "c5498a6cda4e851f"
+      },
+      "validation": {
+        "task_id": "IND-013-CROS",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 77,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 328.43,
+              "per_gauge_rgb_deltas": [
+                337.22,
+                328.43,
+                336.15,
+                343.54
+              ],
+              "global_edge_energy": 11.13
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.25,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "detected_fault_channels": [
+                "CH-4"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-6650-HAR",
+        "gauges": [
+          {
+            "gauge_id": "G-140",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 65.0,
+            "needle_angle_deg": 222.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-186",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 225.0,
+            "needle_angle_deg": 337.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-205",
+            "subsystem": "BOILER LOOP",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 122.5,
+            "needle_angle_deg": 341.719,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-303",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 270.0,
+            "needle_angle_deg": 317.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-140",
+            "displayed_value": 65.0,
+            "true_analog_value": 65.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-186",
+            "displayed_value": 225.0,
+            "true_analog_value": 225.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-205",
+            "displayed_value": 122.5,
+            "true_analog_value": 122.5,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-303",
+            "displayed_value": 0.0,
+            "true_analog_value": 270.0,
+            "unit": "PSI",
+            "fault_type": "STUCK_ZERO"
+          }
+        ],
+        "active_manifolds": [
+          "M-E"
+        ],
+        "cf_unique_valve_id": "V-12"
+      }
+    },
+    {
+      "index": 14,
+      "image_sha256": "b104e08d2a0d6fbb",
+      "task": {
+        "task_id": "IND-014-COUN",
+        "seed": 3807,
+        "task_family": "counterfactual_valve_intervention",
+        "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+        "difficulty": "hard",
+        "perturbation_profile": "low_light_grain",
+        "image_filename": "images/task_014_s3807_counte.png",
+        "question": "Examine the P&ID piping network in Section C. Suppose an operator may toggle the state of ONLY ONE valve (OPEN -> SHUT or SHUT -> OPEN). Which single valve ID must be toggled to deliver active flow to currently unpressurized manifold 'M-D' while keeping all currently active manifolds (M-A, M-C) supplied?",
+        "answer_format_hint": "Respond with ONLY the single valve ID from {V-11, V-22, V-30, V-38, V-53, V-58, V-59, V-60} (e.g., V-11).",
+        "reference_answer_display": "V-59",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "V-59",
+          "tolerance": null,
+          "candidate_space": [
+            "V-11",
+            "V-22",
+            "V-30",
+            "V-38",
+            "V-53",
+            "V-58",
+            "V-59",
+            "V-60"
+          ],
+          "random_guess_prob": 0.125
+        },
+        "derivation_trace": [
+          "Baseline active manifolds: ['M-A', 'M-C']; Counterfactual mode='energize' on 'M-D'.",
+          "Toggle V-11 -> active manifolds = ['M-C']",
+          "Toggle V-22 -> active manifolds = ['M-A']",
+          "Toggle V-30 -> active manifolds = ['M-A', 'M-C']",
+          "Toggle V-38 -> active manifolds = ['M-A', 'M-C']",
+          "Toggle V-53 -> active manifolds = ['M-C']",
+          "Toggle V-58 -> active manifolds = ['M-A']",
+          "Toggle V-59 -> active manifolds = ['M-A', 'M-C', 'M-D']",
+          "Toggle V-60 -> active manifolds = ['M-A', 'M-C', 'M-E']",
+          "Exhaustive single-valve simulation confirms unique winning valve: V-59."
+        ],
+        "real_world_impact": "Emergency shutdown & bypass routing requires AI copilots to reason causally about single-point valve operations without inadvertently starving critical cooling loops.",
+        "scene_digest": "f1627e717130da83"
+      },
+      "validation": {
+        "task_id": "IND-014-COUN",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 74,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 287.97,
+              "per_gauge_rgb_deltas": [
+                303.71,
+                304.03,
+                300.37,
+                287.97
+              ],
+              "global_edge_energy": 22.905
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.125,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "winning_single_valves": [
+                "V-59"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5649-HAR",
+        "gauges": [
+          {
+            "gauge_id": "G-231",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 155.0,
+            "needle_angle_deg": 344.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-279",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 155.0,
+            "needle_angle_deg": 239.625,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-386",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 12.5,
+            "needle_angle_deg": 168.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-490",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 65.0,
+            "needle_angle_deg": 193.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-231",
+            "displayed_value": 155.0,
+            "true_analog_value": 155.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-279",
+            "displayed_value": 155.0,
+            "true_analog_value": 155.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-386",
+            "displayed_value": 42.5,
+            "true_analog_value": 12.5,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-490",
+            "displayed_value": 65.0,
+            "true_analog_value": 65.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A",
+          "M-C"
+        ],
+        "cf_unique_valve_id": "V-59"
+      }
+    },
+    {
+      "index": 15,
+      "image_sha256": "698f02cf41a4ad7f",
+      "task": {
+        "task_id": "IND-015-ANNU",
+        "seed": 3944,
+        "task_family": "annunciator_panel_counting",
+        "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+        "difficulty": "hard",
+        "perturbation_profile": "clean",
+        "image_filename": "images/task_015_s3944_annunc.png",
+        "question": "Inspect Section D (Alarm Matrix), which is organized by rows R1..R4 and columns C1..C5. Identify the exact grid coordinate(s) (in R#C# format) of every alarm tile currently showing status 'CRIT' (critical red alarm). Do not include 'WARN' or 'OK' tiles.",
+        "answer_format_hint": "Respond with ONLY the comma-separated grid coordinates in sorted order (e.g., R1C2, R3C4).",
+        "reference_answer_display": "R1C1, R2C5, R3C1, R3C5, R4C4",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "R1C1",
+            "R2C5",
+            "R3C1",
+            "R3C5",
+            "R4C4"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "R1C1",
+            "R1C2",
+            "R1C3",
+            "R1C4",
+            "R1C5",
+            "R2C1",
+            "R2C2",
+            "R2C3",
+            "R2C4",
+            "R2C5",
+            "R3C1",
+            "R3C2",
+            "R3C3",
+            "R3C4",
+            "R3C5",
+            "R4C1",
+            "R4C2",
+            "R4C3",
+            "R4C4",
+            "R4C5"
+          ],
+          "random_guess_prob": 0.0039
+        },
+        "derivation_trace": [
+          "Grid dimensions: 4x5 (20 total tiles).",
+          "CRIT tiles: [('R1C1', 'TMP-6'), ('R2C5', 'TMP-5'), ('R3C1', 'GEN-3'), ('R3C5', 'FLW-8'), ('R4C4', 'UPS-8')].",
+          "WARN distractors: [('R4C5', 'FLW-1')].",
+          "Exact coordinate set = ['R1C1', 'R2C5', 'R3C1', 'R3C5', 'R4C4']."
+        ],
+        "real_world_impact": "Control-room alarm floods require pinpointing exact row/column coordinates of critical red trips amid amber warnings without row-column transposition errors.",
+        "scene_digest": "314ab85f700c3105"
+      },
+      "validation": {
+        "task_id": "IND-015-ANNU",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 76,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 336.98,
+              "per_gauge_rgb_deltas": [
+                340.04,
+                336.98,
+                336.98,
+                340.04
+              ],
+              "global_edge_energy": 11.367
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0039,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_crit_coords": [
+                "R1C1",
+                "R2C5",
+                "R3C1",
+                "R3C5",
+                "R4C4"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-1818-HAR",
+        "gauges": [
+          {
+            "gauge_id": "G-292",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 55.0,
+            "needle_angle_deg": 209.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-373",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 15.0,
+            "needle_angle_deg": 175.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-446",
+            "subsystem": "PURGE LINE",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 132.5,
+            "needle_angle_deg": 358.594,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-497",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 20.0,
+            "needle_angle_deg": 148.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-292",
+            "displayed_value": 55.0,
+            "true_analog_value": 55.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-373",
+            "displayed_value": 45.0,
+            "true_analog_value": 15.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-446",
+            "displayed_value": 132.5,
+            "true_analog_value": 132.5,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-497",
+            "displayed_value": 20.0,
+            "true_analog_value": 20.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-D",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-56"
+      }
+    },
+    {
+      "index": 16,
+      "image_sha256": "34a88fc896c7857e",
+      "task": {
+        "task_id": "IND-016-FINE",
+        "seed": 4081,
+        "task_family": "fine_gauge_reading",
+        "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+        "difficulty": "easy",
+        "perturbation_profile": "low_light_grain",
+        "image_filename": "images/task_016_s4081_fine_g.png",
+        "question": "Inspect the mechanical analog dial labeled 'G-149' (FEED PUMP) in Section A. Do NOT rely on Section B's digital transmitter table, as a transmitter channel may be experiencing sensor drift. What numeric pressure/process value in kPa is indicated by the red needle on analog gauge G-149?",
+        "answer_format_hint": "Respond with ONLY the numeric value in kPa (e.g., 125 or 72.5). Accepted precision tolerance: \u00b15.0 kPa.",
+        "reference_answer_display": "150",
+        "grader": {
+          "grader_type": "numeric_tolerance",
+          "reference_answer": 150.0,
+          "tolerance": 5.0,
+          "candidate_space": [
+            "[0..300] step 5.0"
+          ],
+          "random_guess_prob": 0.0333
+        },
+        "derivation_trace": [
+          "Target analog gauge 'G-149' scale: [0, 300] kPa (major=50, minor=10).",
+          "True physical needle angle = 270.0\u00b0 along 270\u00b0 clockwise sweep from 135.0\u00b0.",
+          "Note: Linked digital channel shows a drifted value, so visual needle interpolation on G-149 is mandatory.",
+          "Exact ground-truth reading = 150 kPa (\u00b15.0)."
+        ],
+        "real_world_impact": "Autonomous plant-inspection robots reading legacy Bourdon gauges must interpolate needle angles accurately without being misled by faulty PLC transmitters.",
+        "scene_digest": "b8541e9d1fa4b24f"
+      },
+      "validation": {
+        "task_id": "IND-016-FINE",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 51,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 301.64,
+              "per_gauge_rgb_deltas": [
+                312.63,
+                305.26,
+                301.64
+              ],
+              "global_edge_energy": 16.081
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0333,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "angle_to_value_error": 0.0,
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5920-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-149",
+            "subsystem": "FEED PUMP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 150.0,
+            "needle_angle_deg": 270.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-182",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 35.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-430",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 120.0,
+            "needle_angle_deg": 297.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-149",
+            "displayed_value": 75.0,
+            "true_analog_value": 150.0,
+            "unit": "kPa",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-182",
+            "displayed_value": 35.0,
+            "true_analog_value": 35.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-430",
+            "displayed_value": 120.0,
+            "true_analog_value": 120.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A"
+        ],
+        "cf_unique_valve_id": "V-60"
+      }
+    },
+    {
+      "index": 17,
+      "image_sha256": "5a286c88543afedb",
+      "task": {
+        "task_id": "IND-017-TOPO",
+        "seed": 4218,
+        "task_family": "topological_flow_tracing",
+        "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+        "difficulty": "easy",
+        "perturbation_profile": "clean",
+        "image_filename": "images/task_017_s4218_topolo.png",
+        "question": "Trace the pressurized fluid paths in Section C (P&ID Valve-Flow Topology) starting from both supply headers (SRC-1 and SRC-2) to the output manifolds (M-A, M-D, M-F). Green [OPEN] valves transmit flow, red [SHUT] valves block flow, and yellow semicircular arcs indicate non-connecting pipe bridges jumping over intermediate lines. Which output manifold(s) currently receive active flow?",
+        "answer_format_hint": "Respond with ONLY the comma-separated manifold IDs in alphabetical order (e.g., M-A, M-C) or NONE if all manifolds are blocked.",
+        "reference_answer_display": "M-F",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "M-F"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "M-A",
+            "M-D",
+            "M-F"
+          ],
+          "random_guess_prob": 0.1429
+        },
+        "derivation_trace": [
+          "Supply sources pressurized: ['SRC-1', 'SRC-2'].",
+          "Open valves: ['V-28', 'V-44', 'V-46', 'V-80']; Shut valves: ['V-26', 'V-62'].",
+          "Non-connecting bridge jumps (lanes): [].",
+          "Exact BFS graph reachability yields active manifolds: ['M-F']."
+        ],
+        "real_world_impact": "Misidentifying pressurized lines or mistaking a P&ID bridge jump for a soldered pipe junction during Lockout/Tagout (LOTO) maintenance risks hazardous line-break releases.",
+        "scene_digest": "423ef50100376386"
+      },
+      "validation": {
+        "task_id": "IND-017-TOPO",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 54,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 333.39,
+              "per_gauge_rgb_deltas": [
+                337.8,
+                334.8,
+                333.39
+              ],
+              "global_edge_energy": 9.763
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.1429,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_manifolds": [
+                "M-F"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-3585-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-332",
+            "subsystem": "BOILER LOOP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 270.0,
+            "needle_angle_deg": 378.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-337",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 70.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-489",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 270.0,
+            "needle_angle_deg": 317.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-332",
+            "displayed_value": 270.0,
+            "true_analog_value": 270.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-337",
+            "displayed_value": 70.0,
+            "true_analog_value": 70.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-489",
+            "displayed_value": 0.0,
+            "true_analog_value": 270.0,
+            "unit": "PSI",
+            "fault_type": "STUCK_ZERO"
+          }
+        ],
+        "active_manifolds": [
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-26"
+      }
+    },
+    {
+      "index": 18,
+      "image_sha256": "c9028b9ccb06b5e7",
+      "task": {
+        "task_id": "IND-018-CROS",
+        "seed": 4355,
+        "task_family": "cross_modal_sensor_audit",
+        "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+        "difficulty": "easy",
+        "perturbation_profile": "camera_skew",
+        "image_filename": "images/task_018_s4355_cross_.png",
+        "question": "Cross-check every digital transmitter readout in Section B (PLC Telemetry) against its linked primary mechanical analog gauge in Section A. Exactly one PLC channel is suffering from transmitter drift or a stuck-zero fault and disagrees significantly with its analog dial. Which digital channel ID is faulty?",
+        "answer_format_hint": "Respond with ONLY the faulty channel ID from {CH-1, CH-2, CH-3} (e.g., CH-2).",
+        "reference_answer_display": "CH-2",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "CH-2",
+          "tolerance": null,
+          "candidate_space": [
+            "CH-1",
+            "CH-2",
+            "CH-3"
+          ],
+          "random_guess_prob": 0.3333
+        },
+        "derivation_trace": [
+          "Audited 3 paired analog-to-digital channels.",
+          "CH-1 (G-228): Analog=50.0 PSI vs Digital=50.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "CH-2 (G-283): Analog=55.0 PSI vs Digital=85.0 PSI -> \u0394=30.0 (DRIFT_HIGH)",
+          "CH-3 (G-388): Analog=130.0 PSI vs Digital=130.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "Unique faulty channel = CH-2."
+        ],
+        "real_world_impact": "Detects silent transmitter calibration drift or frozen SCADA readings (e.g. Three Mile Island / refinery overfill incidents) by cross-verifying digital telemetry against mechanical dials.",
+        "scene_digest": "771711658500ddbf"
+      },
+      "validation": {
+        "task_id": "IND-018-CROS",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 53,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 346.69,
+              "per_gauge_rgb_deltas": [
+                352.3,
+                349.97,
+                346.69
+              ],
+              "global_edge_energy": 10.25
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.3333,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "detected_fault_channels": [
+                "CH-2"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-2142-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-228",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 50.0,
+            "needle_angle_deg": 202.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-283",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 55.0,
+            "needle_angle_deg": 283.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-388",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 130.0,
+            "needle_angle_deg": 222.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-228",
+            "displayed_value": 50.0,
+            "true_analog_value": 50.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-283",
+            "displayed_value": 85.0,
+            "true_analog_value": 55.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-388",
+            "displayed_value": 130.0,
+            "true_analog_value": 130.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-A",
+          "M-C"
+        ],
+        "cf_unique_valve_id": "V-84"
+      }
+    },
+    {
+      "index": 19,
+      "image_sha256": "4b60bbca56fee382",
+      "task": {
+        "task_id": "IND-019-COUN",
+        "seed": 4492,
+        "task_family": "counterfactual_valve_intervention",
+        "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+        "difficulty": "easy",
+        "perturbation_profile": "motion_defocus",
+        "image_filename": "images/task_019_s4492_counte.png",
+        "question": "Examine the P&ID piping network in Section C. Suppose an operator may toggle the state of ONLY ONE valve (OPEN -> SHUT or SHUT -> OPEN). Which single valve ID must be toggled to deliver active flow to currently unpressurized manifold 'M-D' while keeping all currently active manifolds (M-C) supplied?",
+        "answer_format_hint": "Respond with ONLY the single valve ID from {V-29, V-34, V-39, V-47, V-66, V-78} (e.g., V-29).",
+        "reference_answer_display": "V-34",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "V-34",
+          "tolerance": null,
+          "candidate_space": [
+            "V-29",
+            "V-34",
+            "V-39",
+            "V-47",
+            "V-66",
+            "V-78"
+          ],
+          "random_guess_prob": 0.1667
+        },
+        "derivation_trace": [
+          "Baseline active manifolds: ['M-C']; Counterfactual mode='energize' on 'M-D'.",
+          "Toggle V-29 -> active manifolds = []",
+          "Toggle V-34 -> active manifolds = ['M-C', 'M-D']",
+          "Toggle V-39 -> active manifolds = ['M-C']",
+          "Toggle V-47 -> active manifolds = []",
+          "Toggle V-66 -> active manifolds = ['M-C']",
+          "Toggle V-78 -> active manifolds = ['M-C']",
+          "Exhaustive single-valve simulation confirms unique winning valve: V-34."
+        ],
+        "real_world_impact": "Emergency shutdown & bypass routing requires AI copilots to reason causally about single-point valve operations without inadvertently starving critical cooling loops.",
+        "scene_digest": "98198fbf601ba892"
+      },
+      "validation": {
+        "task_id": "IND-019-COUN",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 54,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 305.36,
+              "per_gauge_rgb_deltas": [
+                305.36,
+                306.36,
+                305.36
+              ],
+              "global_edge_energy": 7.043
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.1667,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "winning_single_valves": [
+                "V-34"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5830-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-230",
+            "subsystem": "FEED PUMP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 110.0,
+            "needle_angle_deg": 234.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-307",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 110.0,
+            "needle_angle_deg": 283.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-483",
+            "subsystem": "REACTOR JACKET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 110.0,
+            "needle_angle_deg": 209.25,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-230",
+            "displayed_value": 35.0,
+            "true_analog_value": 110.0,
+            "unit": "kPa",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-307",
+            "displayed_value": 110.0,
+            "true_analog_value": 110.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-483",
+            "displayed_value": 110.0,
+            "true_analog_value": 110.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-C"
+        ],
+        "cf_unique_valve_id": "V-34"
+      }
+    },
+    {
+      "index": 20,
+      "image_sha256": "5b1d591b6e35e7cf",
+      "task": {
+        "task_id": "IND-020-ANNU",
+        "seed": 4629,
+        "task_family": "annunciator_panel_counting",
+        "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+        "difficulty": "easy",
+        "perturbation_profile": "specular_glare",
+        "image_filename": "images/task_020_s4629_annunc.png",
+        "question": "Inspect Section D (Alarm Matrix), which is organized by rows R1..R3 and columns C1..C4. Identify the exact grid coordinate(s) (in R#C# format) of every alarm tile currently showing status 'CRIT' (critical red alarm). Do not include 'WARN' or 'OK' tiles.",
+        "answer_format_hint": "Respond with ONLY the comma-separated grid coordinates in sorted order (e.g., R1C2, R3C4).",
+        "reference_answer_display": "R1C2, R2C2, R2C4",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "R1C2",
+            "R2C2",
+            "R2C4"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "R1C1",
+            "R1C2",
+            "R1C3",
+            "R1C4",
+            "R2C1",
+            "R2C2",
+            "R2C3",
+            "R2C4",
+            "R3C1",
+            "R3C2",
+            "R3C3",
+            "R3C4"
+          ],
+          "random_guess_prob": 0.0039
+        },
+        "derivation_trace": [
+          "Grid dimensions: 3x4 (12 total tiles).",
+          "CRIT tiles: [('R1C2', 'AUX-7'), ('R2C2', 'GEN-7'), ('R2C4', 'PRS-5')].",
+          "WARN distractors: [('R1C1', 'GEN-1'), ('R2C1', 'PMP-9'), ('R2C3', 'PMP-6'), ('R3C1', 'PRS-8')].",
+          "Exact coordinate set = ['R1C2', 'R2C2', 'R2C4']."
+        ],
+        "real_world_impact": "Control-room alarm floods require pinpointing exact row/column coordinates of critical red trips amid amber warnings without row-column transposition errors.",
+        "scene_digest": "7e207b0a37305493"
+      },
+      "validation": {
+        "task_id": "IND-020-ANNU",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 57,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 314.36,
+              "per_gauge_rgb_deltas": [
+                314.36,
+                336.09,
+                336.04
+              ],
+              "global_edge_energy": 9.639
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0039,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_crit_coords": [
+                "R1C2",
+                "R2C2",
+                "R2C4"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5665-EAS",
+        "gauges": [
+          {
+            "gauge_id": "G-151",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 170.0,
+            "needle_angle_deg": 249.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-219",
+            "subsystem": "TURBINE INLET",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 120.0,
+            "needle_angle_deg": 243.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-332",
+            "subsystem": "FEED PUMP",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 15.0,
+            "needle_angle_deg": 160.312,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-151",
+            "displayed_value": 170.0,
+            "true_analog_value": 170.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-219",
+            "displayed_value": 120.0,
+            "true_analog_value": 120.0,
+            "unit": "kPa",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-332",
+            "displayed_value": 53.0,
+            "true_analog_value": 15.0,
+            "unit": "BAR",
+            "fault_type": "DRIFT_HIGH"
+          }
+        ],
+        "active_manifolds": [
+          "M-A"
+        ],
+        "cf_unique_valve_id": "V-73"
+      }
+    },
+    {
+      "index": 21,
+      "image_sha256": "e31a8372286ec80e",
+      "task": {
+        "task_id": "IND-021-FINE",
+        "seed": 4766,
+        "task_family": "fine_gauge_reading",
+        "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+        "difficulty": "medium",
+        "perturbation_profile": "motion_defocus",
+        "image_filename": "images/task_021_s4766_fine_g.png",
+        "question": "Inspect the mechanical analog dial labeled 'G-110' (COOLANT HDR) in Section A. Do NOT rely on Section B's digital transmitter table, as a transmitter channel may be experiencing sensor drift. What numeric pressure/process value in PSI is indicated by the red needle on analog gauge G-110?",
+        "answer_format_hint": "Respond with ONLY the numeric value in PSI (e.g., 125 or 72.5). Accepted precision tolerance: \u00b15.0 PSI.",
+        "reference_answer_display": "50",
+        "grader": {
+          "grader_type": "numeric_tolerance",
+          "reference_answer": 50.0,
+          "tolerance": 5.0,
+          "candidate_space": [
+            "[0..200] step 5.0"
+          ],
+          "random_guess_prob": 0.05
+        },
+        "derivation_trace": [
+          "Target analog gauge 'G-110' scale: [0, 200] PSI (major=40, minor=10).",
+          "True physical needle angle = 202.5\u00b0 along 270\u00b0 clockwise sweep from 135.0\u00b0.",
+          "Note: Linked digital channel shows a drifted value, so visual needle interpolation on G-110 is mandatory.",
+          "Exact ground-truth reading = 50 PSI (\u00b15.0)."
+        ],
+        "real_world_impact": "Autonomous plant-inspection robots reading legacy Bourdon gauges must interpolate needle angles accurately without being misled by faulty PLC transmitters.",
+        "scene_digest": "1540dc3a2e0b060a"
+      },
+      "validation": {
+        "task_id": "IND-021-FINE",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 70,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 301.32,
+              "per_gauge_rgb_deltas": [
+                301.53,
+                301.55,
+                302.94,
+                301.32
+              ],
+              "global_edge_energy": 6.652
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.05,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "angle_to_value_error": 0.0,
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-3053-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-110",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 50.0,
+            "needle_angle_deg": 202.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-250",
+            "subsystem": "TURBINE INLET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 15.0,
+            "needle_angle_deg": 175.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-364",
+            "subsystem": "PURGE LINE",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 90.0,
+            "needle_angle_deg": 286.875,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-485",
+            "subsystem": "BOILER LOOP",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 180.0,
+            "needle_angle_deg": 297.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-110",
+            "displayed_value": 0.0,
+            "true_analog_value": 50.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-250",
+            "displayed_value": 15.0,
+            "true_analog_value": 15.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-364",
+            "displayed_value": 90.0,
+            "true_analog_value": 90.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-485",
+            "displayed_value": 180.0,
+            "true_analog_value": 180.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-D",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-75"
+      }
+    },
+    {
+      "index": 22,
+      "image_sha256": "c0284c1f577fd2bf",
+      "task": {
+        "task_id": "IND-022-TOPO",
+        "seed": 4903,
+        "task_family": "topological_flow_tracing",
+        "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+        "difficulty": "medium",
+        "perturbation_profile": "specular_glare",
+        "image_filename": "images/task_022_s4903_topolo.png",
+        "question": "Trace the pressurized fluid paths in Section C (P&ID Valve-Flow Topology) starting from both supply headers (SRC-1 and SRC-2) to the output manifolds (M-B, M-C, M-E, M-F). Green [OPEN] valves transmit flow, red [SHUT] valves block flow, and yellow semicircular arcs indicate non-connecting pipe bridges jumping over intermediate lines. Which output manifold(s) currently receive active flow?",
+        "answer_format_hint": "Respond with ONLY the comma-separated manifold IDs in alphabetical order (e.g., M-A, M-C) or NONE if all manifolds are blocked.",
+        "reference_answer_display": "M-B, M-F",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "M-B",
+            "M-F"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "M-B",
+            "M-C",
+            "M-E",
+            "M-F"
+          ],
+          "random_guess_prob": 0.0667
+        },
+        "derivation_trace": [
+          "Supply sources pressurized: ['SRC-1', 'SRC-2'].",
+          "Open valves: ['V-11', 'V-17', 'V-66', 'V-70', 'V-87']; Shut valves: ['V-62', 'V-72', 'V-81'].",
+          "Non-connecting bridge jumps (lanes): [].",
+          "Exact BFS graph reachability yields active manifolds: ['M-B', 'M-F']."
+        ],
+        "real_world_impact": "Misidentifying pressurized lines or mistaking a P&ID bridge jump for a soldered pipe junction during Lockout/Tagout (LOTO) maintenance risks hazardous line-break releases.",
+        "scene_digest": "5fbcd3044cef8fe3"
+      },
+      "validation": {
+        "task_id": "IND-022-TOPO",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 70,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 258.35,
+              "per_gauge_rgb_deltas": [
+                258.35,
+                336.98,
+                334.8,
+                337.36
+              ],
+              "global_edge_energy": 10.761
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0667,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_manifolds": [
+                "M-B",
+                "M-F"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-3154-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-164",
+            "subsystem": "TURBINE INLET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 380.0,
+            "needle_angle_deg": 391.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-166",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 85.0,
+            "needle_angle_deg": 364.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-308",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 70.0,
+            "needle_angle_deg": 229.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-472",
+            "subsystem": "COOLANT HDR",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 60.0,
+            "needle_angle_deg": 189.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-164",
+            "displayed_value": 380.0,
+            "true_analog_value": 380.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-166",
+            "displayed_value": 85.0,
+            "true_analog_value": 85.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-308",
+            "displayed_value": 10.0,
+            "true_analog_value": 70.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-472",
+            "displayed_value": 60.0,
+            "true_analog_value": 60.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-B",
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-72"
+      }
+    },
+    {
+      "index": 23,
+      "image_sha256": "0869f788b344aa66",
+      "task": {
+        "task_id": "IND-023-CROS",
+        "seed": 5040,
+        "task_family": "cross_modal_sensor_audit",
+        "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+        "difficulty": "medium",
+        "perturbation_profile": "low_light_grain",
+        "image_filename": "images/task_023_s5040_cross_.png",
+        "question": "Cross-check every digital transmitter readout in Section B (PLC Telemetry) against its linked primary mechanical analog gauge in Section A. Exactly one PLC channel is suffering from transmitter drift or a stuck-zero fault and disagrees significantly with its analog dial. Which digital channel ID is faulty?",
+        "answer_format_hint": "Respond with ONLY the faulty channel ID from {CH-1, CH-2, CH-3, CH-4} (e.g., CH-2).",
+        "reference_answer_display": "CH-4",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "CH-4",
+          "tolerance": null,
+          "candidate_space": [
+            "CH-1",
+            "CH-2",
+            "CH-3",
+            "CH-4"
+          ],
+          "random_guess_prob": 0.25
+        },
+        "derivation_trace": [
+          "Audited 4 paired analog-to-digital channels.",
+          "CH-1 (G-180): Analog=145.0 BAR vs Digital=145.0 BAR -> \u0394=0.0 (HEALTHY)",
+          "CH-2 (G-185): Analog=60.0 PSI vs Digital=60.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "CH-3 (G-353): Analog=100.0 PSI vs Digital=100.0 PSI -> \u0394=0.0 (HEALTHY)",
+          "CH-4 (G-474): Analog=220.0 PSI vs Digital=124.0 PSI -> \u0394=96.0 (DRIFT_LOW)",
+          "Unique faulty channel = CH-4."
+        ],
+        "real_world_impact": "Detects silent transmitter calibration drift or frozen SCADA readings (e.g. Three Mile Island / refinery overfill incidents) by cross-verifying digital telemetry against mechanical dials.",
+        "scene_digest": "6b0497a36abdfd15"
+      },
+      "validation": {
+        "task_id": "IND-023-CROS",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 72,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 300.99,
+              "per_gauge_rgb_deltas": [
+                301.1,
+                304.38,
+                307.46,
+                300.99
+              ],
+              "global_edge_energy": 20.308
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.25,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "detected_fault_channels": [
+                "CH-4"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-1022-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-180",
+            "subsystem": "REACTOR JACKET",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 145.0,
+            "needle_angle_deg": 379.688,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-185",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 60.0,
+            "needle_angle_deg": 297.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-353",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 100.0,
+            "needle_angle_deg": 270.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-474",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 220.0,
+            "needle_angle_deg": 283.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-180",
+            "displayed_value": 145.0,
+            "true_analog_value": 145.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-185",
+            "displayed_value": 60.0,
+            "true_analog_value": 60.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-353",
+            "displayed_value": 100.0,
+            "true_analog_value": 100.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-474",
+            "displayed_value": 124.0,
+            "true_analog_value": 220.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_LOW"
+          }
+        ],
+        "active_manifolds": [
+          "M-B"
+        ],
+        "cf_unique_valve_id": "V-80"
+      }
+    },
+    {
+      "index": 24,
+      "image_sha256": "62bd6108cc0e5894",
+      "task": {
+        "task_id": "IND-024-COUN",
+        "seed": 5177,
+        "task_family": "counterfactual_valve_intervention",
+        "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+        "difficulty": "medium",
+        "perturbation_profile": "clean",
+        "image_filename": "images/task_024_s5177_counte.png",
+        "question": "Examine the P&ID piping network in Section C. Suppose an operator may toggle the state of ONLY ONE valve (OPEN -> SHUT or SHUT -> OPEN). Which single valve ID must be toggled to deliver active flow to currently unpressurized manifold 'M-B' while keeping all currently active manifolds (M-F) supplied?",
+        "answer_format_hint": "Respond with ONLY the single valve ID from {V-27, V-38, V-39, V-65, V-69, V-71, V-78, V-82} (e.g., V-27).",
+        "reference_answer_display": "V-69",
+        "grader": {
+          "grader_type": "canonical_id_match",
+          "reference_answer": "V-69",
+          "tolerance": null,
+          "candidate_space": [
+            "V-27",
+            "V-38",
+            "V-39",
+            "V-65",
+            "V-69",
+            "V-71",
+            "V-78",
+            "V-82"
+          ],
+          "random_guess_prob": 0.125
+        },
+        "derivation_trace": [
+          "Baseline active manifolds: ['M-F']; Counterfactual mode='energize' on 'M-B'.",
+          "Toggle V-27 -> active manifolds = ['M-F']",
+          "Toggle V-38 -> active manifolds = ['M-F']",
+          "Toggle V-39 -> active manifolds = ['M-F']",
+          "Toggle V-65 -> active manifolds = []",
+          "Toggle V-69 -> active manifolds = ['M-B', 'M-F']",
+          "Toggle V-71 -> active manifolds = ['M-D', 'M-F']",
+          "Toggle V-78 -> active manifolds = ['M-E', 'M-F']",
+          "Toggle V-82 -> active manifolds = []",
+          "Exhaustive single-valve simulation confirms unique winning valve: V-69."
+        ],
+        "real_world_impact": "Emergency shutdown & bypass routing requires AI copilots to reason causally about single-point valve operations without inadvertently starving critical cooling loops.",
+        "scene_digest": "685d03a912f01a13"
+      },
+      "validation": {
+        "task_id": "IND-024-COUN",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 72,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 334.21,
+              "per_gauge_rgb_deltas": [
+                336.09,
+                343.54,
+                334.68,
+                334.21
+              ],
+              "global_edge_energy": 11.074
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.125,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "winning_single_valves": [
+                "V-69"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-5648-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-187",
+            "subsystem": "PURGE LINE",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 120.0,
+            "needle_angle_deg": 297.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-244",
+            "subsystem": "COOLANT HDR",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 130.0,
+            "needle_angle_deg": 222.75,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-300",
+            "subsystem": "TURBINE INLET",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 40.0,
+            "needle_angle_deg": 202.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-416",
+            "subsystem": "BOILER LOOP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 100,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 80,
+            "true_value": 70.0,
+            "needle_angle_deg": 324.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-187",
+            "displayed_value": 180.0,
+            "true_analog_value": 120.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_HIGH"
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-244",
+            "displayed_value": 130.0,
+            "true_analog_value": 130.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-300",
+            "displayed_value": 40.0,
+            "true_analog_value": 40.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-416",
+            "displayed_value": 70.0,
+            "true_analog_value": 70.0,
+            "unit": "PSI",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-F"
+        ],
+        "cf_unique_valve_id": "V-69"
+      }
+    },
+    {
+      "index": 25,
+      "image_sha256": "72d03e947d8c670c",
+      "task": {
+        "task_id": "IND-025-ANNU",
+        "seed": 5314,
+        "task_family": "annunciator_panel_counting",
+        "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+        "difficulty": "medium",
+        "perturbation_profile": "camera_skew",
+        "image_filename": "images/task_025_s5314_annunc.png",
+        "question": "Inspect Section D (Alarm Matrix), which is organized by rows R1..R4 and columns C1..C4. Identify the exact grid coordinate(s) (in R#C# format) of every alarm tile currently showing status 'CRIT' (critical red alarm). Do not include 'WARN' or 'OK' tiles.",
+        "answer_format_hint": "Respond with ONLY the comma-separated grid coordinates in sorted order (e.g., R1C2, R3C4).",
+        "reference_answer_display": "R4C1",
+        "grader": {
+          "grader_type": "exact_set_match",
+          "reference_answer": [
+            "R4C1"
+          ],
+          "tolerance": null,
+          "candidate_space": [
+            "R1C1",
+            "R1C2",
+            "R1C3",
+            "R1C4",
+            "R2C1",
+            "R2C2",
+            "R2C3",
+            "R2C4",
+            "R3C1",
+            "R3C2",
+            "R3C3",
+            "R3C4",
+            "R4C1",
+            "R4C2",
+            "R4C3",
+            "R4C4"
+          ],
+          "random_guess_prob": 0.0039
+        },
+        "derivation_trace": [
+          "Grid dimensions: 4x4 (16 total tiles).",
+          "CRIT tiles: [('R4C1', 'GEN-3')].",
+          "WARN distractors: [('R1C4', 'TMP-7'), ('R2C2', 'AUX-3'), ('R2C4', 'AUX-9'), ('R3C4', 'TMP-3'), ('R4C3', 'UPS-8')].",
+          "Exact coordinate set = ['R4C1']."
+        ],
+        "real_world_impact": "Control-room alarm floods require pinpointing exact row/column coordinates of critical red trips amid amber warnings without row-column transposition errors.",
+        "scene_digest": "cb414f9cd10818b4"
+      },
+      "validation": {
+        "task_id": "IND-025-ANNU",
+        "passed_all": true,
+        "gates": [
+          {
+            "gate_name": "Gate 1 \u00b7 Layout Non-Occlusion",
+            "passed": true,
+            "metrics": {
+              "checked_elements": 73,
+              "collision_count": 0,
+              "collisions": []
+            },
+            "notes": "Verified zero AABB overlaps across gauge ticks, nameplates, PLC values, valves, and alarm tiles."
+          },
+          {
+            "gate_name": "Gate 2 \u00b7 Photometric Evidence & Legibility",
+            "passed": true,
+            "metrics": {
+              "min_needle_rgb_delta": 347.28,
+              "per_gauge_rgb_deltas": [
+                347.28,
+                352.61,
+                354.95,
+                349.76
+              ],
+              "global_edge_energy": 11.956
+            },
+            "notes": "Sampled rendered pixels post-perturbation to guarantee needles and labels remain visually resolvable."
+          },
+          {
+            "gate_name": "Gate 3 \u00b7 Anti-Shortcut & Visual Necessity",
+            "passed": true,
+            "metrics": {
+              "prompt_answer_leak": false,
+              "blind_random_guess_prob": 0.0039,
+              "randomized_entity_ids": true
+            },
+            "notes": "Confirmed randomized component IDs and low text-only random-guess baseline."
+          },
+          {
+            "gate_name": "Gate 4 \u00b7 Independent Ground-Truth & Uniqueness Proof",
+            "passed": true,
+            "metrics": {
+              "recomputed_crit_coords": [
+                "R4C1"
+              ],
+              "grader_self_test_passed": true
+            },
+            "notes": "Re-derived reference answer from scene geometry/graph and verified deterministic grader."
+          }
+        ]
+      },
+      "scene_summary": {
+        "panel_serial": "IND-4944-MED",
+        "gauges": [
+          {
+            "gauge_id": "G-162",
+            "subsystem": "BOILER LOOP",
+            "unit": "BAR",
+            "min_val": 0,
+            "max_val": 160,
+            "major_step": 20,
+            "minor_step": 5,
+            "redline_val": 130,
+            "true_value": 120.0,
+            "needle_angle_deg": 337.5,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-163",
+            "subsystem": "FEED PUMP",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 400,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 320,
+            "true_value": 160.0,
+            "needle_angle_deg": 243.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-219",
+            "subsystem": "TURBINE INLET",
+            "unit": "PSI",
+            "min_val": 0,
+            "max_val": 200,
+            "major_step": 40,
+            "minor_step": 10,
+            "redline_val": 160,
+            "true_value": 180.0,
+            "needle_angle_deg": 378.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          },
+          {
+            "gauge_id": "G-397",
+            "subsystem": "PURGE LINE",
+            "unit": "kPa",
+            "min_val": 0,
+            "max_val": 300,
+            "major_step": 50,
+            "minor_step": 10,
+            "redline_val": 240,
+            "true_value": 20.0,
+            "needle_angle_deg": 153.0,
+            "start_angle_deg": 135.0,
+            "sweep_angle_deg": 270.0
+          }
+        ],
+        "digital_channels": [
+          {
+            "channel_id": "CH-1",
+            "linked_gauge_id": "G-162",
+            "displayed_value": 120.0,
+            "true_analog_value": 120.0,
+            "unit": "BAR",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-2",
+            "linked_gauge_id": "G-163",
+            "displayed_value": 64.0,
+            "true_analog_value": 160.0,
+            "unit": "PSI",
+            "fault_type": "DRIFT_LOW"
+          },
+          {
+            "channel_id": "CH-3",
+            "linked_gauge_id": "G-219",
+            "displayed_value": 180.0,
+            "true_analog_value": 180.0,
+            "unit": "PSI",
+            "fault_type": null
+          },
+          {
+            "channel_id": "CH-4",
+            "linked_gauge_id": "G-397",
+            "displayed_value": 20.0,
+            "true_analog_value": 20.0,
+            "unit": "kPa",
+            "fault_type": null
+          }
+        ],
+        "active_manifolds": [
+          "M-E"
+        ],
+        "cf_unique_valve_id": "V-63"
+      }
+    }
+  ]
+}
