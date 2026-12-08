@@ -234,13 +234,14 @@ def call_vision_model(
         payload = {
             "model": model,
             "temperature": 0.0,
-            "max_tokens": 260 if provider == "groq" else 600,
+            "max_tokens": 480 if provider == "groq" else 600,
             "messages": [
                 {
                     "role": "system",
                     "content": (
                         "You are being evaluated on safety-critical industrial visual understanding. "
-                        "Inspect the control panel carefully, reason in 1-2 concise sentences, and end with:\n"
+                        "Inspect the image carefully. Do NOT list all tiles, gauges, or valves one by one—"
+                        "give at most 1 short summary sentence (under 25 words) and immediately end with a final line in the exact format:\n"
                         "FINAL_ANSWER: <your concise answer>"
                         if provider == "groq"
                         else SYSTEM_EVAL_PROMPT
@@ -265,6 +266,20 @@ def call_vision_model(
                 m = re.search(r"try again in ([0-9.]+)s", resp.text, re.I)
                 wait_s = float(retry_hdr) if retry_hdr else (float(m.group(1)) if m else 10.0)
                 time.sleep(min(max(wait_s + 1.0, 2.0), 35.0))
+            if (
+                provider == "groq"
+                and resp.status_code == 429
+                and not (api_key or "").strip()
+                and (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+            ):
+                return call_vision_model(
+                    provider="gemini",
+                    model="gemini-2.5-flash",
+                    image_path=image_path,
+                    task=task,
+                    scene=scene,
+                    timeout_s=timeout_s,
+                )
             if not resp.is_success:
                 raise RuntimeError(f"{provider.upper()} HTTP {resp.status_code}: {resp.text[:300]}")
             data = resp.json()
