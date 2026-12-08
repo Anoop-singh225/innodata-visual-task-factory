@@ -12,8 +12,9 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from indussight.evaluator import PROVIDER_MODEL_PRESETS, _encode_image_jpeg_b64, evaluate_dataset
+from indussight.evaluator import PROVIDER_MODEL_PRESETS, _encode_image_jpeg_b64, call_vision_model, evaluate_dataset
 from indussight.graders import grade_prediction
 from indussight.pipeline import generate_benchmark_pack
 from indussight.renderer import render_scene
@@ -105,6 +106,74 @@ class TestIndusSightPipeline(unittest.TestCase):
         cfg = get_config()
         self.assertIn("configured_providers", cfg)
         self.assertIn("groq", cfg["configured_providers"])
+
+    def test_gemini_header_auth_and_error_sanitization(self) -> None:
+        """Verifies Gemini defaults, x-goog-api-key header auth, thought filtering, and key redaction."""
+        self.assertEqual(PROVIDER_MODEL_PRESETS["gemini"][0], "gemini-3.5-flash-lite")
+
+        scene = generate_scene(seed=9191, difficulty="medium", perturbation_profile="clean")
+        img, _ = render_scene(scene)
+        task = build_task_from_scene(scene, "fine_gauge_reading", "sample.png")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "sample.png"
+            img.save(p, format="PNG")
+
+            ok_resp = MagicMock()
+            ok_resp.status_code = 200
+            ok_resp.is_success = True
+            ok_resp.json.return_value = {
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {"text": "internal", "thought": True},
+                                {"text": "Needle points to 42.\nFINAL_ANSWER: 42"},
+                            ]
+                        }
+                    }
+                ]
+            }
+
+            with patch("indussight.evaluator.httpx.Client") as mock_client_cls:
+                mock_client = mock_client_cls.return_value.__enter__.return_value
+                mock_client.post.return_value = ok_resp
+
+                text, _ = call_vision_model(
+                    provider="gemini",
+                    model="gemini-3.5-flash-lite",
+                    image_path=p,
+                    task=task,
+                    api_key="SECRET_TEST_KEY",
+                    scene=scene,
+                )
+                self.assertEqual(text, "Needle points to 42.\nFINAL_ANSWER: 42")
+                self.assertNotIn("internal", text)
+
+                _, kwargs = mock_client.post.call_args
+                self.assertEqual(kwargs.get("headers"), {"x-goog-api-key": "SECRET_TEST_KEY"})
+                self.assertNotIn("params", kwargs)
+
+            err_resp = MagicMock()
+            err_resp.status_code = 404
+            err_resp.is_success = False
+            err_resp.text = "Not found for key SECRET_TEST_KEY"
+
+            with patch("indussight.evaluator.httpx.Client") as mock_client_cls:
+                mock_client = mock_client_cls.return_value.__enter__.return_value
+                mock_client.post.return_value = err_resp
+
+                with self.assertRaises(RuntimeError) as ctx:
+                    call_vision_model(
+                        provider="gemini",
+                        model="gemini-3.5-flash-lite",
+                        image_path=p,
+                        task=task,
+                        api_key="SECRET_TEST_KEY",
+                        scene=scene,
+                    )
+                self.assertIn("GEMINI HTTP 404", str(ctx.exception))
+                self.assertNotIn("SECRET_TEST_KEY", str(ctx.exception))
 
 
 if __name__ == "__main__":

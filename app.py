@@ -53,13 +53,13 @@ class SingleProbeRequest(BaseModel):
     source: str = "benchmark"  # 'benchmark' or 'live'
     task_dict: dict
     provider: str = "gemini"
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-3.5-flash-lite"
     api_key: Optional[str] = None
 
 
 class BatchEvalRequest(BaseModel):
     provider: str = "gemini"
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-3.5-flash-lite"
     api_key: Optional[str] = None
     limit: int = 15
     delay: float = 0.5

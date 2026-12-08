@@ -62,7 +62,7 @@ python app.py
 Open **http://127.0.0.1:8000** to:
 1. Browse stratified benchmark items or **synthesize custom tasks live** across any Seed, Capability Family, Difficulty (`easy` / `medium` / `hard`), and Perturbation (`clean`, `specular_glare`, `camera_skew`, `low_light_grain`, `motion_defocus`).
 2. Inspect each item's **4-Gate Validation Certificate** and **Mathematical Derivation Trace**.
-3. Paste a free **Google AI Studio (Gemini)** key (`gemini-2.5-flash` / `gemini-2.5-pro`) or **OpenRouter** key (`qwen/qwen2.5-vl-72b-instruct:free`, `google/gemma-3-27b-it:free`, etc.) to run **single-image live probes** or **full batch evaluations** with automated diagnostic error-mode charts.
+3. Paste a free **Google AI Studio (Gemini)** key (`gemini-3.5-flash-lite` / `gemini-flash-lite-latest`) or **OpenRouter** key (`qwen/qwen2.5-vl-72b-instruct:free`, `google/gemma-3-27b-it:free`, etc.) to run **single-image live probes** or **full batch evaluations** with automated diagnostic error-mode charts.
 
 ### B. Reproducible CLI Workflow
 ```bash
@@ -77,7 +77,7 @@ python cli.py evaluate --dataset data/benchmark_v1 --provider calibration_baseli
 python cli.py evaluate --dataset data/benchmark_v1 --provider calibration_baseline --model ocr_shortcut_no_geometry
 
 # 4. Evaluate Frontier Multimodal Models (Google Gemini or OpenRouter)
-python cli.py evaluate --dataset data/benchmark_v1 --provider gemini --model gemini-2.5-flash --api-key YOUR_GEMINI_KEY --delay 0.5
+python cli.py evaluate --dataset data/benchmark_v1 --provider gemini --model gemini-3.5-flash-lite --api-key YOUR_GEMINI_KEY --delay 0.5
 python cli.py evaluate --dataset data/benchmark_v1 --provider openrouter --model qwen/qwen2.5-vl-72b-instruct:free --api-key YOUR_OPENROUTER_KEY --delay 1.0
 
 # 5. Run Automated Unit & Validation Test Suite

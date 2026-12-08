@@ -5,7 +5,7 @@ Commands:
   python cli.py generate --count 25 --seed 2026 --out data/benchmark_v1
   python cli.py verify-repeatability --seed 2026
   python cli.py evaluate --dataset data/benchmark_v1 --provider calibration_baseline --model blind_text_only_prior
-  python cli.py evaluate --dataset data/benchmark_v1 --provider gemini --model gemini-2.5-flash --api-key YOUR_KEY
+  python cli.py evaluate --dataset data/benchmark_v1 --provider gemini --model gemini-3.5-flash-lite --api-key YOUR_KEY
 """
 
 from __future__ import annotations

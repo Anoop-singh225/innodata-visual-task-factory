@@ -2,7 +2,7 @@
 Frontier Multimodal Evaluation Harness (`evaluator.py`).
 
 Supports:
-  1. Google Gemini API (AI Studio free/paid keys: `gemini-2.5-flash`, `gemini-2.5-pro`)
+  1. Google Gemini API (AI Studio keys: `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`)
   2. OpenRouter Vision API (free & frontier VLMs: Qwen2.5-VL, Gemma-3, Llama-3.2-Vision, GPT-4o, Claude)
   3. OpenAI-compatible Vision API
   4. Non-Visual Calibration Baselines (`blind_random_prior`, `digital_ocr_shortcut`)
@@ -44,9 +44,9 @@ PROVIDER_MODEL_PRESETS: Dict[str, List[str]] = {
         "qwen/qwen3.8-27b",
     ],
     "gemini": [
-        "gemini-2.5-flash",
-        "gemini-2.5-pro",
-        "gemini-2.0-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.5-flash",
     ],
     "openrouter": [
         "qwen/qwen2.5-vl-72b-instruct:free",
@@ -186,6 +186,7 @@ def call_vision_model(
         if not key:
             raise RuntimeError("Missing Gemini API key. Provide api_key or set GEMINI_API_KEY.")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        headers = {"x-goog-api-key": key}
         payload = {
             "system_instruction": {"parts": [{"text": SYSTEM_EVAL_PROMPT}]},
             "contents": [
@@ -197,14 +198,23 @@ def call_vision_model(
                     ],
                 }
             ],
-            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 600},
+            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1024},
         }
         with httpx.Client(timeout=timeout_s) as client:
-            resp = client.post(url, params={"key": key}, json=payload)
-            resp.raise_for_status()
+            resp = None
+            for attempt in range(3):
+                resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code not in (429, 503) or attempt == 2:
+                    break
+                time.sleep(2.0 * (attempt + 1))
+            if not resp.is_success:
+                safe_body = resp.text[:300].replace(key, "[REDACTED]")
+                raise RuntimeError(f"GEMINI HTTP {resp.status_code}: {safe_body}")
             data = resp.json()
         parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        text = "\n".join(p.get("text", "") for p in parts if "text" in p)
+        text = "\n".join(p.get("text", "") for p in parts if "text" in p and not p.get("thought"))
+        if not text:
+            text = "\n".join(p.get("text", "") for p in parts if "text" in p)
         return text, round((time.perf_counter() - t0) * 1000.0, 1)
 
     if provider in ("groq", "openrouter", "openai"):
@@ -274,7 +284,7 @@ def call_vision_model(
             ):
                 return call_vision_model(
                     provider="gemini",
-                    model="gemini-2.5-flash",
+                    model="gemini-3.5-flash-lite",
                     image_path=image_path,
                     task=task,
                     scene=scene,
