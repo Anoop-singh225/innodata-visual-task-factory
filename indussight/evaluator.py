@@ -12,6 +12,7 @@ Supports:
 from __future__ import annotations
 
 import base64
+import io
 import json
 import os
 import random
@@ -19,9 +20,10 @@ import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
+from PIL import Image
 
 from .graders import GradeOutcome, grade_prediction
 from .scene import SceneSpec
@@ -37,6 +39,10 @@ SYSTEM_EVAL_PROMPT = (
 
 
 PROVIDER_MODEL_PRESETS: Dict[str, List[str]] = {
+    "groq": [
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "meta-llama/llama-4-maverick-17b-128e-instruct",
+    ],
     "gemini": [
         "gemini-2.5-flash",
         "gemini-2.5-pro",
@@ -97,6 +103,14 @@ class BenchmarkSummary:
 
 def _encode_image_b64(image_path: Path) -> str:
     return base64.b64encode(image_path.read_bytes()).decode("ascii")
+
+
+def _encode_image_jpeg_b64(image_path: Path, quality: int = 92) -> str:
+    """Compresses image as high-quality JPEG so Groq Vision requests stay well under 4 MB."""
+    buf = io.BytesIO()
+    with Image.open(image_path) as img:
+        img.convert("RGB").save(buf, format="JPEG", quality=quality, optimize=True)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def call_vision_model(
@@ -193,8 +207,13 @@ def call_vision_model(
         text = "\n".join(p.get("text", "") for p in parts if "text" in p)
         return text, round((time.perf_counter() - t0) * 1000.0, 1)
 
-    if provider in ("openrouter", "openai"):
-        if provider == "openrouter":
+    if provider in ("groq", "openrouter", "openai"):
+        if provider == "groq":
+            key = api_key or os.environ.get("GROQ_API_KEY")
+            url = "https://api.groq.com/openai/v1/chat/completions"
+            headers = {"Authorization": f"Bearer {key}"}
+            encoded_uri = f"data:image/jpeg;base64,{_encode_image_jpeg_b64(image_path)}"
+        elif provider == "openrouter":
             key = api_key or os.environ.get("OPENROUTER_API_KEY")
             url = "https://openrouter.ai/api/v1/chat/completions"
             headers = {
@@ -202,13 +221,15 @@ def call_vision_model(
                 "HTTP-Referer": "https://innodata-visual-task-factory.local",
                 "X-Title": "IndusSight Visual Task Factory",
             }
+            encoded_uri = f"data:image/png;base64,{img_b64}"
         else:
             key = api_key or os.environ.get("OPENAI_API_KEY")
             url = "https://api.openai.com/v1/chat/completions"
             headers = {"Authorization": f"Bearer {key}"}
+            encoded_uri = f"data:image/png;base64,{img_b64}"
 
         if not key:
-            raise RuntimeError(f"Missing API key for provider '{provider}'.")
+            raise RuntimeError(f"Missing API key for provider '{provider}'. Provide api_key or set {provider.upper()}_API_KEY.")
 
         payload = {
             "model": model,
@@ -219,7 +240,7 @@ def call_vision_model(
                 {
                     "role": "user",
                     "content": [
-                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+                        {"type": "image_url", "image_url": {"url": encoded_uri}},
                         {"type": "text", "text": user_prompt},
                     ],
                 },

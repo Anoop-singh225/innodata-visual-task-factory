@@ -304,8 +304,8 @@
                 <input type="text" id="probe-model" value="gemini-2.5-flash" />
               </div>
               <div class="field" style="flex:1.5;">
-                <label>API Key (AI Studio / OpenRouter — optional for Baselines)</label>
-                <input type="password" id="probe-key" placeholder="Paste Gemini or OpenRouter API Key..." />
+                <label>API Key (<span id="probe-key-status">Optional if Server Key Active</span>)</label>
+                <input type="password" id="probe-key" placeholder="Leave blank if Server Demo Key is active — or paste your own key..." />
               </div>
               <button class="btn" id="btn-probe" onclick="runSingleProbe()">Test Model on Image</button>
             </div>
@@ -355,8 +355,8 @@
             <input type="text" id="batch-model" value="gemini-2.5-flash" />
           </div>
           <div class="field" style="flex:1.6;">
-            <label>API Key (Free Google AI Studio or OpenRouter Key)</label>
-            <input type="password" id="batch-key" placeholder="AIza... or sk-or-v1-..." />
+            <label>API Key (<span id="batch-key-status">Optional if Server Key Active</span>)</label>
+            <input type="password" id="batch-key" placeholder="Leave blank if Server Demo Key is active — or paste your own key..." />
           </div>
           <div class="field" style="max-width:110px;">
             <label>Max Tasks</label>
@@ -446,8 +446,11 @@
       document.getElementById('sel-pert').innerHTML = CONFIG.perturbation_profiles.map(p => `<option value="${p}">${p}</option>`).join('');
 
       const providers = Object.keys(CONFIG.provider_presets);
+      const configured = CONFIG.configured_providers || {};
+      const defaultProv = ['groq', 'gemini', 'openrouter', 'openai'].find(p => configured[p]) || 'groq';
       ['probe', 'batch'].forEach(prefix => {
-        document.getElementById(`${prefix}-provider`).innerHTML = providers.map(p => `<option value="${p}">${p}</option>`).join('');
+        const sel = document.getElementById(`${prefix}-provider`);
+        sel.innerHTML = providers.map(p => `<option value="${p}" ${p === defaultProv ? 'selected' : ''}>${p}</option>`).join('');
         syncModelDropdown(prefix);
       });
     }
@@ -456,6 +459,20 @@
       const prov = document.getElementById(`${prefix}-provider`).value;
       const models = CONFIG.provider_presets[prov] || [];
       if (models.length) document.getElementById(`${prefix}-model`).value = models[0];
+      const statusEl = document.getElementById(`${prefix}-key-status`);
+      if (statusEl) {
+        const configured = CONFIG.configured_providers || {};
+        if (prov === 'calibration_baseline') {
+          statusEl.textContent = 'Offline baseline — no key needed';
+          statusEl.style.color = '#38bdf8';
+        } else if (configured[prov]) {
+          statusEl.textContent = '✓ Server Demo Key Active (click directly!)';
+          statusEl.style.color = '#4ade80';
+        } else {
+          statusEl.textContent = `Paste ${prov.toUpperCase()} key or set ${prov.toUpperCase()}_API_KEY`;
+          statusEl.style.color = '#94a3b8';
+        }
+      }
     }
 
     function refreshKPIs() {

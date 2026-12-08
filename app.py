@@ -9,6 +9,7 @@ Opens at http://127.0.0.1:8000
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -80,6 +81,11 @@ def index() -> str:
     return (STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
 
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
 @app.get("/api/config")
 def get_config() -> dict:
     return {
@@ -87,6 +93,12 @@ def get_config() -> dict:
         "difficulty_levels": list(DIFFICULTY_LEVELS),
         "perturbation_profiles": list(PERTURBATION_PROFILES),
         "provider_presets": PROVIDER_MODEL_PRESETS,
+        "configured_providers": {
+            "groq": bool(os.environ.get("GROQ_API_KEY")),
+            "gemini": bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")),
+            "openrouter": bool(os.environ.get("OPENROUTER_API_KEY")),
+            "openai": bool(os.environ.get("OPENAI_API_KEY")),
+        },
     }
 
 
@@ -161,12 +173,14 @@ def probe_single_task(req: SingleProbeRequest) -> dict:
 @app.post("/api/evaluate-batch")
 def run_batch_eval(req: BatchEvalRequest) -> dict:
     try:
+        has_user_key = bool((req.api_key or "").strip())
+        max_cap = 100 if (req.provider == "calibration_baseline" or has_user_key) else 10
         summary = evaluate_dataset(
             dataset_dir=DATA_DIR,
             provider=req.provider,
             model=req.model,
             api_key=req.api_key,
-            limit=max(1, min(100, req.limit)),
+            limit=max(1, min(max_cap, req.limit)),
             inter_call_delay_s=max(0.0, req.delay),
         )
         return {"summary": summary.to_dict()}
@@ -195,5 +209,7 @@ if STATIC_DIR.exists():
 
 
 if __name__ == "__main__":
-    print("\n[IndusSight Studio] Starting server at http://127.0.0.1:8000 ...")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8000"))
+    print(f"\n[IndusSight Studio] Starting server at http://{host}:{port} ...")
+    uvicorn.run(app, host=host, port=port)

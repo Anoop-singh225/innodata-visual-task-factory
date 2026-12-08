@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from indussight.evaluator import evaluate_dataset
+from indussight.evaluator import PROVIDER_MODEL_PRESETS, _encode_image_jpeg_b64, evaluate_dataset
 from indussight.graders import grade_prediction
 from indussight.pipeline import generate_benchmark_pack
 from indussight.renderer import render_scene
@@ -85,6 +85,26 @@ class TestIndusSightPipeline(unittest.TestCase):
             # Non-visual & non-geometric shortcuts must fail the benchmark (< 35% accuracy)
             self.assertLessEqual(blind_summary.overall_accuracy, 0.40)
             self.assertLessEqual(ocr_summary.overall_accuracy, 0.40)
+
+    def test_groq_vision_preset_and_app_health_config(self) -> None:
+        """Verifies Groq Llama-4 Vision presets, JPEG compression, and FastAPI /health & /api/config."""
+        self.assertIn("groq", PROVIDER_MODEL_PRESETS)
+        self.assertIn("meta-llama/llama-4-scout-17b-16e-instruct", PROVIDER_MODEL_PRESETS["groq"])
+
+        scene = generate_scene(seed=9090, difficulty="medium", perturbation_profile="clean")
+        img, _ = render_scene(scene)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "sample.png"
+            img.save(p, format="PNG")
+            b64_jpeg = _encode_image_jpeg_b64(p)
+            self.assertGreater(len(b64_jpeg), 1000)
+            self.assertLess(len(b64_jpeg), 1_000_000)
+
+        from app import get_config, health
+        self.assertEqual(health(), {"status": "ok"})
+        cfg = get_config()
+        self.assertIn("configured_providers", cfg)
+        self.assertIn("groq", cfg["configured_providers"])
 
 
 if __name__ == "__main__":
