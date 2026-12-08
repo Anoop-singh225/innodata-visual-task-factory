@@ -1,0 +1,273 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "total_tasks": 10,
+  "correct_tasks": 3,
+  "overall_accuracy": 0.3,
+  "avg_latency_ms": 24661.1,
+  "accuracy_by_capability": {
+    "annunciator_panel_counting": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "counterfactual_valve_intervention": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "cross_modal_sensor_audit": {
+      "correct": 0,
+      "total": 2,
+      "accuracy": 0.0
+    },
+    "fine_gauge_reading": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "topological_flow_tracing": {
+      "correct": 0,
+      "total": 2,
+      "accuracy": 0.0
+    }
+  },
+  "accuracy_by_difficulty": {
+    "easy": {
+      "correct": 1,
+      "total": 5,
+      "accuracy": 0.2
+    },
+    "medium": {
+      "correct": 2,
+      "total": 5,
+      "accuracy": 0.4
+    }
+  },
+  "accuracy_by_perturbation": {
+    "camera_skew": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "clean": {
+      "correct": 0,
+      "total": 2,
+      "accuracy": 0.0
+    },
+    "low_light_grain": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "motion_defocus": {
+      "correct": 0,
+      "total": 2,
+      "accuracy": 0.0
+    },
+    "specular_glare": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    }
+  },
+  "error_taxonomy": {
+    "GROSS_DIAL_MISREAD": 1,
+    "SHUT_VALVE_LEAK_ERROR": 1,
+    "CROSS_PANEL_ALIGNMENT_FAILURE": 2,
+    "CAUSAL_VALVE_INTERVENTION_ERROR": 1,
+    "EMPTY_OR_UNPARSEABLE": 2
+  },
+  "records": [
+    {
+      "task_id": "IND-001-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "easy",
+      "perturbation_profile": "clean",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 2572.5,
+      "raw_response": "The analog gauge G-475 (PURGE LINE) in Section A has a scale marked in BAR ranging from 0 to 160. The red needle points directly at the 140 mark on the dial.\n\nFINAL_ANSWER: 140",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "140.0",
+        "reference_answer": "130",
+        "error_mode": "GROSS_DIAL_MISREAD",
+        "diagnostic_note": "Large needle angle misread: predicted 140.0 vs reference 130.0 (error=10.0)."
+      }
+    },
+    {
+      "task_id": "IND-002-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "easy",
+      "perturbation_profile": "camera_skew",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 2572.2,
+      "raw_response": "Looking at Section C (P&ID Valve-Flow Topology):\n\n1.  **Path from SRC-1:**\n    *   The line splits into two branches.\n    *   **Top Branch:** Goes through valve **V-23 [OPEN]** (green). This path continues to the right. Looking at the full diagram, this line connects to manifold **M-B**. Since the valve is open, flow reaches M-B.\n    *   **Bottom Branch:** Goes through valve **V-27 [SHUT]** (red). This path is blocked. It leads towards M-C (based on the layout, though the connection isn't fully explicit in the cropped view, the shut valve blocks it regardless). Wait, looking at the full image, the bottom branch from SRC-1 goes through V-27 (SHUT) and then seems to connect to the line going to M-C? No, let's look closer.\n    *   Actually, let's trace the lines carefully.\n    *   **SRC-1** splits.\n        *   Upper path: Valve **V-23 [OPEN]**. The line continues right. In the full view, this line goes to **M-B**. So **M-B** receives flow",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "M-B",
+        "reference_answer": "M-F",
+        "error_mode": "SHUT_VALVE_LEAK_ERROR",
+        "diagnostic_note": "Predicted blocked manifold(s) ['M-B'] as active."
+      }
+    },
+    {
+      "task_id": "IND-003-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "easy",
+      "perturbation_profile": "motion_defocus",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 48917.7,
+      "raw_response": "To determine the faulty channel, we compare the digital readouts in Section B with the corresponding analog gauges in Section A:\n\n1.  **CH-1 (Linked to G-155):**\n    *   **Digital Value:** 115 BAR.\n    *   **Analog Gauge (G-155):** The needle points to approximately 115 on the BAR scale (between 100 and 120).\n    *   **Result:** Match.\n\n2.  **CH-2 (Linked to G-181):**\n    *   **Digital Value:** 35 kPa.\n    *   **Analog Gauge (G-181):** The needle points to approximately 250-260 on the kPa scale (between 200 and 300).\n    *   **Result:** Significant Disagreement. The digital value is far lower than the analog reading.\n\n3.  **CH-3 (Linked to G-199):**\n    *   **Digital Value:** 90 PSI.\n    *   **Analog Gauge (G-199):** The needle points to approximately 90 on the PSI",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "ANALOG GAUGE (G-199):** THE NEEDLE POINTS TO APPROXIMATELY 90 ON THE PSI",
+        "reference_answer": "CH-2",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel ANALOG GAUGE (G-199):** THE NEEDLE POINTS TO APPROXIMATELY 90 ON THE PSI instead of drifted channel CH-2."
+      }
+    },
+    {
+      "task_id": "IND-004-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "easy",
+      "perturbation_profile": "specular_glare",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 23769.2,
+      "raw_response": "Looking at Section C (P&ID Valve-Flow Topology):\n\n1.  **Manifold M-A**: It is supplied by valve **V-67**, which is currently **OPEN** (green). This manifold is active.\n2.  **Manifold M-C**: It is supplied by valve **V-82**, which is currently **SHUT** (red). This manifold is unpressurized.\n3.  **Manifold M-E**: It is supplied by valve **V-88**, which is currently **SHUT** (red).\n4.  **Source SRC-1**: Splits into two lines. One goes through **V-25** (OPEN) and then **V-67** (OPEN) to M-A. The other goes through **V-33** (OPEN) and then **V-82** (SHUT) to M-C.\n5.  **Source SRC-2**: Goes through **V-65** (SHUT) and then **V-88** (SHUT) to M-E.\n\nThe goal is to deliver flow to **M-C** while keeping **M-A** supplied.\n- To supply M-C, the path from SRC",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "- TO SUPPLY M-C, THE PATH FROM SRC",
+        "reference_answer": "V-82",
+        "error_mode": "CAUSAL_VALVE_INTERVENTION_ERROR",
+        "diagnostic_note": "Selected valve - TO SUPPLY M-C, THE PATH FROM SRC instead of unique causal bottleneck V-82."
+      }
+    },
+    {
+      "task_id": "IND-005-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "easy",
+      "perturbation_profile": "low_light_grain",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 27149.0,
+      "raw_response": "The alarm matrix in Section D shows the following statuses:\n- R1C1 (FLW-8): OFF\n- R1C2 (GEN-3): OFF\n- R1C3 (UPS-8): OFF\n- R1C4 (GEN-4): OFF\n- R2C1 (PMP-2): CRIT\n- R2C2 (AUX-6): WARN\n- R2C3 (VLV-2): CRIT\n- R2C4 (VLV-4): OFF\n- R3C1 (VLV-6): OK\n- R3C2 (PMP-7): CRIT\n- R3C3 (UPS-7): OK\n- R3C4 (FLW-3): OFF\n\nThe tiles with status 'CRIT' are at R2C1, R2C3, and R3C2.\n\nFINAL_ANSWER: R2C1, R2C3, R3C2",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "R2C1, R2C3, R3C2",
+        "reference_answer": "R2C1, R2C3, R3C2",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact set match: ['R2C1', 'R2C3', 'R3C2']"
+      }
+    },
+    {
+      "task_id": "IND-006-FINE",
+      "task_family": "fine_gauge_reading",
+      "capability_name": "Fine-Grained Analog Scale & Sub-Tick Interpolation",
+      "difficulty": "medium",
+      "perturbation_profile": "specular_glare",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 20788.5,
+      "raw_response": "The analog gauge G-346 (COOLANT HDR) has a scale from 0 to 100 PSI. The red needle is pointing directly at the mark labeled \"20\".\n\nFINAL_ANSWER: 20",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "20.0",
+        "reference_answer": "20",
+        "error_mode": "NONE",
+        "diagnostic_note": "|20.0 - 20.0| = 0.00 <= tolerance 2.5"
+      }
+    },
+    {
+      "task_id": "IND-007-TOPO",
+      "task_family": "topological_flow_tracing",
+      "capability_name": "Multi-Hop Topological Connectivity & Crossing Disambiguation",
+      "difficulty": "medium",
+      "perturbation_profile": "low_light_grain",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 45298.6,
+      "raw_response": "Looking at Section C (P&ID Valve-Flow Topology):\n\n1.  **From SRC-1:**\n    *   The top branch goes through valve **V-19 [OPEN]**. This path leads directly to manifold **M-B**. So, M-B receives flow.\n    *   The bottom branch goes through valve **V-33 [SHUT]**. This path is blocked. However, there is a yellow arc (bridge) connecting the line after V-33 to the line going to M-D. Wait, let's look closer.\n    *   Actually, let's trace the lines carefully.\n    *   **SRC-1 Top Path:** Goes to V-19 (Open). The line continues to the right and enters **M-B**. So **M-B** is active.\n    *   **SRC-1 Bottom Path:** Goes to V-33 (Shut). The line is blocked here. There is a yellow arc above V-33. This arc connects the line *before* V-33 (from SRC-1) to the line *after* V-33? No, usually arcs indicate a jump over a crossing line. Let's look at the structure.\n    *",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "",
+        "reference_answer": "M-D, M-F",
+        "error_mode": "EMPTY_OR_UNPARSEABLE",
+        "diagnostic_note": "Model returned empty output."
+      }
+    },
+    {
+      "task_id": "IND-008-CROS",
+      "task_family": "cross_modal_sensor_audit",
+      "capability_name": "Cross-Panel Visual Consistency & Sensor Fault Auditing",
+      "difficulty": "medium",
+      "perturbation_profile": "clean",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 13334.1,
+      "raw_response": "To determine the faulty channel, we compare the digital readouts in Section B with the corresponding analog gauges in Section A:\n\n1.  **CH-1 (Linked to G-157):**\n    *   **Digital:** 130 BAR\n    *   **Analog (G-157):** The needle is pointing directly at the 130 mark on the BAR scale.\n    *   **Status:** Match.\n\n2.  **CH-2 (Linked to G-226):**\n    *   **Digital:** 30 PSI\n    *   **Analog (G-226):** The needle is pointing directly at the 30 mark on the PSI scale.\n    *   **Status:** Match.\n\n3.  **CH-3 (Linked to G-275):**\n    *   **Digital:** 256 PSI\n    *   **Analog (G-275):** The needle is pointing near the 150 mark (specifically, it looks to be around 140-150 PSI). It is definitely not at 256 PSI.\n    *   **Status:** Mismatch. The digital value is significantly",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "STATUS:** MISMATCH. THE DIGITAL VALUE IS SIGNIFICANTLY",
+        "reference_answer": "CH-3",
+        "error_mode": "CROSS_PANEL_ALIGNMENT_FAILURE",
+        "diagnostic_note": "Flagged healthy channel STATUS:** MISMATCH. THE DIGITAL VALUE IS SIGNIFICANTLY instead of drifted channel CH-3."
+      }
+    },
+    {
+      "task_id": "IND-009-COUN",
+      "task_family": "counterfactual_valve_intervention",
+      "capability_name": "Counterfactual & Causal Spatial Diagram Reasoning",
+      "difficulty": "medium",
+      "perturbation_profile": "camera_skew",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 29807.1,
+      "raw_response": "Looking at the P&ID in Section C:\n- **M-B** is supplied via **V-47** (OPEN).\n- **M-C** is supplied via **V-52** (OPEN). Wait, looking closely at the diagram, M-C is connected to the line with V-52. But the question states M-C is \"currently unpressurized\". Let's re-examine the topology.\n    - SRC-1 splits into two lines.\n        - Top line goes through **V-18** (OPEN) to **M-B**.\n        - Bottom line goes through **V-38** (SHUT) to **M-C**.\n    - SRC-2 splits into two lines.\n        - Top line goes through **V-39** (OPEN) to **M-E**.\n        - Bottom line goes through **V-45** (OPEN) to **M-F**.\n    - There is a bridge connection between the SRC-1 bottom line (after V-38) and the SRC-2 top line (before V-39)? No, looking at the lines:\n        - The line from SRC-1 bottom (with V-38) goes to M-C",
+      "grade": {
+        "passed": true,
+        "score": 1.0,
+        "extracted_answer": "V-38",
+        "reference_answer": "V-38",
+        "error_mode": "NONE",
+        "diagnostic_note": "Exact ID match (V-38)."
+      }
+    },
+    {
+      "task_id": "IND-010-ANNU",
+      "task_family": "annunciator_panel_counting",
+      "capability_name": "Dense Grid Spatial Localization & Conditional Filtering",
+      "difficulty": "medium",
+      "perturbation_profile": "motion_defocus",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "latency_ms": 32402.1,
+      "raw_response": "To identify the 'CRIT' alarms in Section D (Alarm Matrix), I will scan the 4x4 grid row by row:\n\n1.  **Row 1 (R1):**\n    *   R1C1: Shows \"VLV-4 CRIT\" (Red tile). -> **Match**\n    *   R1C2: Shows \"AUX-3 OK\" (Green tile).\n    *   R1C3: Shows \"FLM-1 WARN\" (Orange tile).\n    *   R1C4: Shows \"PHP-5 OFF\" (Blue/Grey tile).\n\n2.  **Row 2 (R2):**\n    *   R2C1: Shows \"PHP-8 OFF\" (Blue/Grey tile).\n    *   R2C2: Shows \"TMP-3 OK\" (Green tile).\n    *   R2C3: Shows \"AUX-7 OK\" (Green tile).\n    *   R2C4: Shows \"PRS-4 OK\" (Green tile).\n\n3.  **Row 3 (R3):**\n    *   R3C1: Shows \"GEN-7 OK\" (Green tile).\n    *",
+      "grade": {
+        "passed": false,
+        "score": 0.0,
+        "extracted_answer": "",
+        "reference_answer": "R1C1, R4C2, R4C3",
+        "error_mode": "EMPTY_OR_UNPARSEABLE",
+        "diagnostic_note": "Model returned empty output."
+      }
+    }
+  ]
+}

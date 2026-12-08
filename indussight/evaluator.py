@@ -16,6 +16,7 @@ import io
 import json
 import os
 import random
+import re
 import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
@@ -40,8 +41,7 @@ SYSTEM_EVAL_PROMPT = (
 
 PROVIDER_MODEL_PRESETS: Dict[str, List[str]] = {
     "groq": [
-        "meta-llama/llama-4-scout-17b-16e-instruct",
-        "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "qwen/qwen3.8-27b",
     ],
     "gemini": [
         "gemini-2.5-flash",
@@ -234,9 +234,18 @@ def call_vision_model(
         payload = {
             "model": model,
             "temperature": 0.0,
-            "max_tokens": 600,
+            "max_tokens": 260 if provider == "groq" else 600,
             "messages": [
-                {"role": "system", "content": SYSTEM_EVAL_PROMPT},
+                {
+                    "role": "system",
+                    "content": (
+                        "You are being evaluated on safety-critical industrial visual understanding. "
+                        "Inspect the control panel carefully, reason in 1-2 concise sentences, and end with:\n"
+                        "FINAL_ANSWER: <your concise answer>"
+                        if provider == "groq"
+                        else SYSTEM_EVAL_PROMPT
+                    ),
+                },
                 {
                     "role": "user",
                     "content": [
@@ -247,8 +256,17 @@ def call_vision_model(
             ],
         }
         with httpx.Client(timeout=timeout_s) as client:
-            resp = client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
+            resp = None
+            for attempt in range(4):
+                resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code != 429 or attempt == 3:
+                    break
+                retry_hdr = resp.headers.get("retry-after")
+                m = re.search(r"try again in ([0-9.]+)s", resp.text, re.I)
+                wait_s = float(retry_hdr) if retry_hdr else (float(m.group(1)) if m else 10.0)
+                time.sleep(min(max(wait_s + 1.0, 2.0), 35.0))
+            if not resp.is_success:
+                raise RuntimeError(f"{provider.upper()} HTTP {resp.status_code}: {resp.text[:300]}")
             data = resp.json()
         content = data["choices"][0]["message"]["content"]
         if isinstance(content, list):

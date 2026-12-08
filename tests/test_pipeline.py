@@ -89,7 +89,7 @@ class TestIndusSightPipeline(unittest.TestCase):
     def test_groq_vision_preset_and_app_health_config(self) -> None:
         """Verifies Groq Llama-4 Vision presets, JPEG compression, and FastAPI /health & /api/config."""
         self.assertIn("groq", PROVIDER_MODEL_PRESETS)
-        self.assertIn("meta-llama/llama-4-scout-17b-16e-instruct", PROVIDER_MODEL_PRESETS["groq"])
+        self.assertIn("qwen/qwen3.8-27b", PROVIDER_MODEL_PRESETS["groq"])
 
         scene = generate_scene(seed=9090, difficulty="medium", perturbation_profile="clean")
         img, _ = render_scene(scene)
